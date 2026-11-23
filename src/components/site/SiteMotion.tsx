@@ -17,10 +17,19 @@ export function usePageMotion(pathname: string) {
       }
     }, { rootMargin: "0px 0px -12px 0px" });
 
-    const selectors = "section:not([data-no-reveal]) > :is(h2, .grid > *, .space-y-3 > *, .space-y-5 > *), [data-reveal]";
+    // Hero titles animate on load; card-like grid items get the hover lift on every page.
+    document.querySelectorAll<HTMLElement>("main section:first-of-type :is(h1, h1 + p), section h1").forEach((el, i) => {
+      el.classList.add("hero-line");
+      if (i) el.style.animationDelay = `${Math.min(i, 3) * 80}ms`;
+    });
+    document.querySelectorAll<HTMLElement>("section .grid > :is(a, article, div[class*='rounded'])").forEach((el) => {
+      if (!el.closest("[data-no-reveal], footer, header")) el.classList.add("lift-card");
+    });
+    const selectors = "section:not([data-no-reveal]) :is(h2, .grid > *, .space-y-3 > *, .space-y-5 > *), [data-reveal]";
     const nodes = document.querySelectorAll<HTMLElement>(selectors);
     nodes.forEach((node) => {
-      if (node.closest("[data-no-reveal]")) return;
+      if (node.closest("[data-no-reveal], header, footer") || node.querySelector("[data-reveal]")) return;
+      if (node.getBoundingClientRect().top < window.innerHeight * 0.9) return; // already on screen: no flash
       const position = Array.from(node.parentElement?.children ?? []).indexOf(node);
       node.style.setProperty("--stagger", `${Math.min(position, 5) * 80}ms`);
       observer.observe(node);
