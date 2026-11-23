@@ -11,6 +11,13 @@ import dentist from "@/assets/dentist.jpg";
 import radiology from "@/assets/radiology.jpg";
 import vaccine from "@/assets/vaccine.jpg";
 import nurse from "@/assets/nurse.jpg";
+import spGen from "@/assets/sp-medecine-generale.jpg";
+import spCardio from "@/assets/sp-cardiologie.jpg";
+import spGyn from "@/assets/sp-gynecologie.jpg";
+import spPed from "@/assets/sp-pediatrie.jpg";
+import spOrtho from "@/assets/sp-orthopedie.jpg";
+import spLab from "@/assets/sp-laboratoire.jpg";
+import { CountUp } from "@/components/site/SiteMotion";
 import { Navbar } from "@/components/navbar";
 import directionMap from "@/assets/solumed-direction-map.png.asset.json";
 
@@ -47,12 +54,12 @@ const Logo = ({ light }: { light?: boolean }) => (
   </div>
 );
 const specialties = [
-  { icon: Stethoscope, t: "Médecine générale", d: "Suivi médical pour tous les âges.", slug: "medecine-generale" },
-  { icon: Heart, t: "Cardiologie", d: "Un cœur en bonne santé, une vie meilleure.", slug: "cardiologie" },
-  { icon: Users, t: "Gynécologie - Obstétrique", d: "Accompagner chaque étape de la vie." , slug: "gynecologie"},
-  { icon: Baby, t: "Pédiatrie", d: "Des soins tout en douceur." , slug: "pediatrie"},
-  { icon: Bone, t: "Orthopédie", d: "Retrouver votre mobilité." ,slug: "chirurgie-orthopedique"},
-  { icon: FlaskConical, t: "Analyses médicales", d: "Des résultats fiables, rapidement." },
+  { icon: Stethoscope, t: "Médecine générale", d: "Suivi médical pour tous les âges.", slug: "medecine-generale", img: spGen },
+  { icon: Heart, t: "Cardiologie", d: "Un cœur en bonne santé, une vie meilleure.", slug: "cardiologie", img: spCardio },
+  { icon: Users, t: "Gynécologie - Obstétrique", d: "Accompagner chaque étape de la vie." , slug: "gynecologie", img: spGyn },
+  { icon: Baby, t: "Pédiatrie", d: "Des soins tout en douceur." , slug: "pediatrie", img: spPed },
+  { icon: Bone, t: "Orthopédie", d: "Retrouver votre mobilité." ,slug: "chirurgie-orthopedique", img: spOrtho },
+  { icon: FlaskConical, t: "Analyses médicales", d: "Des résultats fiables, rapidement.", slug: "laboratoire", img: spLab },
 ];
 
 
@@ -66,194 +73,145 @@ function Index() {
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
       <Navbar />
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-blue-soft">
-        {/* Plus de max-w ici : la grille prend toute la largeur de l'écran */}
-        <div className="grid lg:grid-cols-2 lg:items-center">
-          {/* Colonne gauche : on recrée l'alignement de max-w-7xl avec du padding */}
-          <div className="relative z-10 px-6 py-14 lg:py-20 lg:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] lg:pr-10">
-            <p className="text-xs font-bold tracking-wider text-brand-green">POLYCLINIQUE SOLUMED — YAOUNDÉ</p>
-            <h1 className="mt-4 text-5xl font-extrabold leading-[1.05] text-navy md:text-6xl">Votre santé,<br />notre <span className="text-brand-green">priorité.</span></h1>
-            <p className="mt-5 max-w-md text-lg text-navy">Des soins de qualité, une équipe engagée à vos côtés, chaque jour.</p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a href="#rdv" className="flex items-center gap-3 rounded-lg bg-navy px-6 py-3.5 text-sm font-semibold text-navy-foreground"><CalendarDays className="h-4 w-4" />Prendre un rendez-vous<ArrowRight className="h-4 w-4" /></a>
-              <a className="flex items-center gap-3 rounded-lg border-2 border-navy/30 bg-background px-6 py-3.5 text-sm font-semibold text-navy"><PlusCircle className="h-4 w-4" />Découvrir nos services</a>
-            </div>
-            <div className="mt-10 grid grid-cols-3 gap-4">
-              {[{ i: Users, t: "Équipe experte et bienveillante" }, { i: Monitor, t: "Matériel moderne et performant" }, { i: HeartHandshake, t: "Une prise en charge humaine et personnalisée" }].map(({ i: I, t }) => (
-                <div key={t} className="flex items-start gap-3"><div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-green-soft"><I className="h-5 w-5 text-brand-green" /></div><span className="text-xs text-navy">{t}</span></div>
-              ))}
-            </div>
-          </div>
-
-          {/* Colonne droite : l'image décide de la hauteur, donc elle est affichée en entier */}
-          <div className="relative">
-            <img
-              src={clinic}
-              alt="Façade de la Polyclinique La Solumed à Yaoundé"
-              className="block h-auto w-full"
-            />
-            <div className="absolute right-6 top-6 flex items-center gap-2 rounded-xl bg-background/90 px-3 py-2 text-xs text-navy shadow"><Heart className="h-4 w-4 text-brand-green" />Des vies en meilleure santé<br />chaque jour</div>
-            <div className="absolute left-6 top-1/2 w-56 -translate-y-1/2 space-y-4 rounded-2xl bg-background/90 p-4 shadow-xl backdrop-blur">
-              {[{ i: Stethoscope, a: "14", b: "spécialités médicales" }, { i: Clock, a: "Urgences", b: "24h/24 et 7j/7" }, { i: Syringe, a: "Vaccins", b: "gratuits pour les enfants (0 - 5 ans)" }].map(({ i: I, a, b }) => (
-                <div key={a} className="flex items-center gap-3"><div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-green-soft"><I className="h-5 w-5 text-brand-green" /></div><div><div className="font-bold text-navy">{a}</div><div className="text-xs text-muted-foreground">{b}</div></div></div>
-              ))}
-            </div>
-            <div className="absolute bottom-6 right-6 flex items-center gap-2 rounded-xl bg-background/90 px-3 py-2 text-xs text-navy shadow"><MapPin className="h-4 w-4 text-brand-green" />Yaoundé, Cameroun</div>
+      {/* HERO — full-bleed photo */}
+      <section className="relative isolate min-h-[88vh] overflow-hidden bg-navy-deep text-navy-foreground">
+        <img src={clinic} alt="Façade de la Polyclinique La Solumed à Yaoundé" className="photo-parallax absolute inset-0 -z-10 h-full w-full object-cover object-left" />
+        <div className="absolute inset-0 -z-10 bg-navy-deep/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-navy-deep lg:via-navy-deep/80 lg:to-navy-deep/10" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy-deep to-transparent" />
+        <div className="mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-center px-6 py-24">
+          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-gold"><span className="h-px w-10 bg-gold" />Polyclinique Solumed · Yaoundé</p>
+          <h1 className="mt-6 max-w-3xl font-display text-5xl font-medium leading-[1.02] md:text-7xl">Votre santé,<br />notre <em className="text-brand-green">priorité.</em></h1>
+          <p className="mt-6 max-w-xl text-lg text-navy-foreground/80">L'excellence médicale au cœur de Biyem-Assi : 14 spécialités, un plateau technique moderne et une équipe engagée à vos côtés, jour et nuit.</p>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <a href="#rdv" className="inline-flex items-center gap-3 rounded-full bg-brand-green px-7 py-4 text-sm font-semibold text-brand-foreground shadow-luxe transition hover:bg-brand-green/90"><CalendarDays className="h-4 w-4" />Prendre rendez-vous<ArrowRight className="site-arrow h-4 w-4" /></a>
+            <a href="tel:+237652467154" className="inline-flex items-center gap-3 rounded-full border border-navy-foreground/30 px-7 py-4 text-sm font-semibold backdrop-blur transition hover:bg-navy-foreground/10"><Phone className="h-4 w-4" />Urgences 24h/24</a>
           </div>
         </div>
       </section>
 
-      {/* GREEN BAR */}
-      <div className="bg-brand-green text-navy-foreground">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 overflow-x-auto px-6 py-4 text-sm font-semibold">
-          <ChevronLeft className="h-4 w-4 shrink-0" />
-          <span className="flex shrink-0 items-center gap-2"><Clock className="h-4 w-4" />Urgences 24h/24 et 7j/7</span>
-          <span className="flex shrink-0 items-center gap-2"><Phone className="h-4 w-4" />+237 652 467 154 / +237 686 204 678</span>
-          <span className="flex shrink-0 items-center gap-2"><MapPin className="h-4 w-4" />Carrefour TKC, Entrée Prodige, Biyem-Assi</span>
-          <a href="https://wa.me/237686204678" target="_blank" rel="noreferrer" className="flex shrink-0 items-center gap-2"><MessageCircle className="h-4 w-4" />Écrivez-nous sur WhatsApp</a>
-          <ChevronRight className="h-4 w-4 shrink-0" />
+      {/* STATS — overlapping card */}
+      <div className="relative z-10 mx-auto -mt-16 max-w-6xl px-6">
+        <div className="grid grid-cols-2 divide-border overflow-hidden rounded-3xl bg-card shadow-luxe md:grid-cols-4 md:divide-x">
+          {[{ n: <CountUp value={14} />, l: "Spécialités médicales" }, { n: "24/7", l: "Urgences & garde" }, { n: <CountUp value={98} suffix="%" />, l: "Patients satisfaits" }, { n: "0–5 ans", l: "Vaccins gratuits" }].map((x, k) => (
+            <div key={k} className="p-6 text-center md:p-8"><div className="font-display text-4xl text-navy md:text-5xl">{x.n}</div><div className="mt-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{x.l}</div></div>
+          ))}
         </div>
       </div>
 
-      {/* SPECIALTIES */}
-
-            <section id="specialites" className="mx-auto max-w-7xl px-6 py-14">
-        <div className="flex items-end justify-between">
-          <div><Eyebrow>Des soins pour toute la famille</Eyebrow><h2 className="mt-2 text-3xl font-bold text-navy">Nos Spécialités</h2></div>
-          <a href="#" className="hidden md:block text-xs text-primary underline">Des professionnels à votre écoute pour un meilleur demain.</a>
+      {/* SPECIALTIES — photo cards */}
+      <section id="specialites" className="mx-auto max-w-7xl px-6 py-24">
+        <div className="grid gap-6 md:grid-cols-2 md:items-end">
+          <div><Eyebrow>Des soins pour toute la famille</Eyebrow><h2 className="mt-3 font-display text-4xl text-navy md:text-5xl">Nos spécialités</h2></div>
+          <p className="text-muted-foreground md:text-right">Des médecins expérimentés réunis sous un même toit, pour un parcours de soins fluide, de la consultation au suivi.</p>
         </div>
-        <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {specialties.map((s) => <SpecialtyCard key={s.t} {...s} />)}
         </div>
-        <div className="mt-8 text-center">
-          <a href="#" className="inline-flex items-center gap-2 rounded-md border-2 border-primary text-primary px-6 py-3 text-sm font-semibold">Voir toutes les spécialités <ArrowRight className="h-4 w-4" /></a>
+        <div className="mt-12 text-center">
+          <Link to="/specialites" className="inline-flex items-center gap-2 rounded-full border border-navy/20 px-7 py-3.5 text-sm font-semibold text-navy transition hover:bg-navy hover:text-navy-foreground">Toutes nos spécialités <ArrowRight className="site-arrow h-4 w-4" /></Link>
         </div>
       </section>
 
+      {/* WHY — editorial */}
+      <section className="bg-navy text-navy-foreground">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-24 lg:grid-cols-2">
+          <div className="relative">
+            <img src={doctor} alt="Médecin de la Polyclinique Solumed" loading="lazy" className="h-[520px] w-full rounded-[2rem] object-cover" />
+            <div className="absolute -bottom-8 right-6 max-w-xs rounded-2xl bg-card p-6 text-navy shadow-luxe">
+              <p className="font-display text-xl italic">« Soigner avec humanité, aujourd'hui et demain. »</p>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">La direction médicale</p>
+            </div>
+          </div>
+          <div>
+            <Eyebrow light>Pourquoi Solumed</Eyebrow>
+            <h2 className="mt-3 font-display text-4xl md:text-5xl">Une polyclinique moderne au service de votre santé</h2>
+            <p className="mt-6 text-navy-foreground/75">Solumed allie expertise médicale, technologie de pointe et accueil chaleureux pour offrir à chaque patient une prise en charge digne des meilleurs établissements.</p>
+            <div className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+              {[{ i: Monitor, t: "Plateau technique moderne", d: "Imagerie, laboratoire et néonatologie équipés." }, { i: Users, t: "Équipe qualifiée", d: "Médecins spécialistes et personnel dévoué." }, { i: Zap, t: "Prise en charge rapide", d: "Urgences ouvertes 24h/24, 7j/7." }, { i: HeartHandshake, t: "Suivi personnalisé", d: "Une écoute attentive à chaque étape." }].map(({ i: I, t, d }) => (
+                <div key={t} className="flex gap-4"><div className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-gold/40 text-gold"><I className="h-5 w-5" /></div><div><div className="font-semibold">{t}</div><div className="mt-1 text-sm text-navy-foreground/65">{d}</div></div></div>
+              ))}
+            </div>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link to="/a-propos" className="inline-flex items-center gap-2 rounded-full bg-background px-6 py-3.5 text-sm font-semibold text-navy">Découvrir Solumed <ArrowRight className="site-arrow h-4 w-4" /></Link>
+              <Link to="/nos-equipements" className="inline-flex items-center gap-2 rounded-full border border-navy-foreground/30 px-6 py-3.5 text-sm font-semibold">Nos équipements</Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* OFFERS */}
-      <section className="mx-auto max-w-7xl px-6 pb-14">
-        <h2 className="text-3xl font-extrabold text-navy">Nos offres et services du moment</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Des soins accessibles pour tous, parce que votre santé compte.</p>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+      <section className="mx-auto max-w-7xl px-6 py-24">
+        <Eyebrow>En ce moment</Eyebrow>
+        <h2 className="mt-3 font-display text-4xl text-navy md:text-5xl">Nos offres du moment</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[
-            { i: Smile, t: "Dentisterie", big: "-20%", s: "Sur tous les soins dentaires", tag: "OFFRE SPÉCIALE", img: dentist, bg: "bg-green-soft", tagc: "bg-brand-green" },
-            { i: User, t: "Radiologie", big: "-10%", s: "Sur tous les examens d'imagerie", tag: "RÉDUCTION", img: radiology, bg: "bg-blue-soft", tagc: "bg-navy" },
-            { i: Syringe, t: "Vaccins enfants", big: "Gratuit", s: "Pour les enfants de 0 à 5 ans", tag: "SANTÉ POUR TOUS", img: vaccine, bg: "bg-green-soft", tagc: "bg-brand-green" },
+            { t: "Dentisterie", big: "-20%", s: "Sur tous les soins dentaires", img: dentist },
+            { t: "Radiologie", big: "-10%", s: "Sur tous les examens d'imagerie", img: radiology },
+            { t: "Vaccins enfants", big: "Gratuit", s: "Pour les enfants de 0 à 5 ans", img: vaccine },
           ].map((o) => (
-            <div key={o.t} className={`relative flex h-48 overflow-hidden rounded-2xl ${o.bg}`}>
-              <div className="relative z-10 flex w-3/5 gap-3 p-5">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-background"><o.i className="h-6 w-6 text-brand-green" /></div>
-                <div><div className="font-bold text-navy">{o.t}</div><div className={`mt-1 text-4xl font-extrabold ${o.tagc === "bg-navy" ? "text-navy" : "text-brand-green"}`}>{o.big}</div><div className="mt-2 text-xs text-navy">{o.s}</div></div>
+            <a href="#rdv" key={o.t} className="group relative block h-80 overflow-hidden rounded-3xl text-navy-foreground">
+              <img src={o.img} alt={o.t} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/50 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-7">
+                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{o.t}</div>
+                <div className="mt-2 font-display text-5xl">{o.big}</div>
+                <div className="mt-2 text-sm text-navy-foreground/80">{o.s}</div>
               </div>
-              <img src={o.img} alt={o.t} loading="lazy" className="absolute right-0 top-0 h-full w-2/5 object-cover" />
-              <span className={`absolute right-3 top-3 z-10 rounded-md px-3 py-1 text-[10px] font-bold text-navy-foreground ${o.tagc}`}>{o.tag}</span>
-            </div>
+            </a>
           ))}
         </div>
       </section>
 
       {/* RDV */}
-            <section id="rdv" className="bg-mint/60">
-        <div className="mx-auto max-w-7xl px-6 py-14 grid lg:grid-cols-[1fr_1.6fr_0.8fr] gap-8 items-center">
+      <section id="rdv" className="bg-blue-soft">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <Eyebrow>Prenez rendez-vous</Eyebrow>
-            <h2 className="mt-2 text-3xl font-bold text-navy">Un rendez-vous en quelques clics</h2>
-            <p className="mt-3 text-sm text-muted-foreground">Gagnez du temps et réservez votre consultation en ligne.</p>
-            <div className="mt-6 flex gap-4">
-              <CalendarDays className="h-10 w-10 text-brand-green" strokeWidth={1.5} />
-              <ul className="space-y-2 text-sm text-navy">
-                {["Rapide et simple", "Confirmation immédiate", "Choix du spécialiste", "Modification possible"].map((x) => (
-                  <li key={x} className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 fill-brand-green text-primary-foreground" /> {x}</li>
-                ))}
-              </ul>
-            </div>
+            <h2 className="mt-3 font-display text-4xl text-navy md:text-5xl">Un rendez-vous en quelques clics</h2>
+            <p className="mt-4 text-muted-foreground">Réservez votre consultation en ligne ; notre équipe vous rappelle pour confirmer.</p>
+            <ul className="mt-8 space-y-3 text-navy">
+              {["Rapide et simple", "Choix du spécialiste", "Confirmation par téléphone", "Modification possible"].map((x) => (
+                <li key={x} className="flex items-center gap-3"><CheckCircle2 className="h-5 w-5 text-brand-green" /> {x}</li>
+              ))}
+            </ul>
           </div>
-          <form onSubmit={(e) => { e.preventDefault(); alert("Votre demande de rendez-vous a été envoyée !"); }} className="rounded-xl bg-card shadow-lg p-6 grid sm:grid-cols-2 gap-4">
+          <form onSubmit={(e) => { e.preventDefault(); alert("Votre demande de rendez-vous a été envoyée !"); }} className="grid gap-5 rounded-3xl bg-card p-8 shadow-luxe sm:grid-cols-2">
             <Field label="Nom complet"><input required placeholder="Votre nom complet" className="input" /></Field>
             <Field label="Numéro de téléphone"><input required placeholder="+237 6XX XX XX XX" className="input" /></Field>
             <Field label="Spécialité">
               <select required className="input" defaultValue=""><option value="" disabled>Choisissez une spécialité</option>{specialties.map((s) => <option key={s.t}>{s.t}</option>)}</select>
             </Field>
             <Field label="Date souhaitée"><input required type="date" className="input" /></Field>
-            <button className="sm:col-span-2 inline-flex justify-center items-center gap-2 rounded-md bg-primary text-primary-foreground py-3 text-sm font-semibold"><CalendarDays className="h-4 w-4" /> Prendre rendez-vous</button>
-            <p className="sm:col-span-2 text-center text-xs text-muted-foreground flex items-center justify-center gap-1"><Lock className="h-3 w-3" /> Vos informations sont sécurisées et confidentielles.</p>
+            <button className="inline-flex items-center justify-center gap-2 rounded-full bg-navy py-4 text-sm font-semibold text-navy-foreground sm:col-span-2"><CalendarDays className="h-4 w-4" /> Envoyer ma demande</button>
+            <p className="flex items-center justify-center gap-1 text-center text-xs text-muted-foreground sm:col-span-2"><Lock className="h-3 w-3" /> Vos informations sont sécurisées et confidentielles.</p>
           </form>
-          <div className="relative hidden lg:block">
-            <img src={nurse} alt="Infirmière" loading="lazy" width={768} height={1024} className="h-72 w-full object-cover rounded-xl" />
-            <div className="absolute -bottom-4 right-0 rounded-lg bg-card shadow-lg px-3 py-2 text-xs flex items-center gap-2 text-navy"><Heart className="h-4 w-4 text-primary" /><span><b>Votre santé</b><br />entre de bonnes mains</span></div>
-          </div>
-        </div>
-      </section>
-      {/* <section id="rdv" className="bg-green-soft">
-        <div className="mx-auto max-w-7xl px-6 py-12">
-          <h2 className="text-3xl font-extrabold text-navy">Prenez rendez-vous en ligne</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Un service <b className="text-navy">simple</b>, rapide et sécurisé.</p>
-          <form onSubmit={(e) => e.preventDefault()} className="mt-6 grid items-end gap-4 rounded-2xl bg-background p-5 shadow-lg md:grid-cols-5">
-            {[{ l: "Nom complet", p: "Votre nom complet", i: User }, { l: "Téléphone", p: "+237 6XX XXX XXX", i: Phone }].map(({ l, p, i: I }) => (
-              <label key={l} className="text-xs font-semibold text-navy">{l} <span className="text-destructive">*</span>
-                <div className="mt-1 flex items-center gap-2 rounded-lg border px-3 py-2.5"><I className="h-4 w-4 text-muted-foreground" /><input placeholder={p} className="w-full bg-transparent text-sm font-normal outline-none" /></div>
-              </label>
-            ))}
-            <label className="text-xs font-semibold text-navy">Service souhaité <span className="text-destructive">*</span>
-              <div className="mt-1 flex items-center gap-2 rounded-lg border px-3 py-2.5"><Stethoscope className="h-4 w-4 text-muted-foreground" /><select className="w-full bg-transparent text-sm font-normal outline-none"><option>Choisir un service</option>{specialties.map((s) => <option key={s.name}>{s.name}</option>)}</select></div>
-            </label>
-            <label className="text-xs font-semibold text-navy">Date souhaitée <span className="text-destructive">*</span>
-              <div className="mt-1 flex items-center gap-2 rounded-lg border px-3 py-2.5"><CalendarDays className="h-4 w-4 text-muted-foreground" /><input type="date" className="w-full bg-transparent text-sm font-normal outline-none" /></div>
-            </label>
-            <button className="rounded-lg bg-navy px-5 py-3 text-sm font-semibold text-navy-foreground">Prendre rendez-vous</button>
-            <p className="flex items-center justify-center gap-1 text-[10px] text-muted-foreground md:col-span-5"><Lock className="h-3 w-3" />Vos informations sont sécurisées et confidentielles.</p>
-          </form>
-        </div>
-      </section> */}
-
-      {/* ABOUT */}
-      <section className="bg-navy text-navy-foreground">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 lg:grid-cols-2">
-          <div>
-            <h2 className="text-3xl font-extrabold">Une polyclinique moderne<br />au service de votre santé</h2>
-            <p className="mt-4 max-w-lg text-sm text-navy-foreground/80">Polyclinique Solumed allie expertise médicale, technologie de pointe et prise en charge humaine pour vous offrir le meilleur des soins à Yaoundé.</p>
-            <div className="mt-6 grid max-w-lg grid-cols-2 gap-4 text-xs">
-              {[{ i: Monitor, t: "Plateau technique moderne" }, { i: UserCheck, t: "Suivi personnalisé" }, { i: Users, t: "Équipe médicale qualifiée" }, { i: Ear, t: "Une écoute attentive" }, { i: Zap, t: "Prise en charge rapide" }, { i: Home, t: "Des soins pour toute la famille" }].map(({ i: I, t }) => (
-                <div key={t} className="flex items-center gap-3"><div className="grid h-8 w-8 place-items-center rounded-full bg-navy-foreground/10"><I className="h-4 w-4" /></div>{t}</div>
-              ))}
-            </div>
-            <a className="mt-8 inline-flex items-center gap-2 rounded-lg bg-background px-5 py-3 text-sm font-semibold text-navy">En savoir plus sur Solumed<ArrowRight className="h-4 w-4" /></a>
-          </div>
-          <div className="relative">
-            <img src={doctor} alt="Médecin de la Polyclinique Solumed" loading="lazy" className="ml-auto h-[420px] w-full max-w-md rounded-2xl object-cover" />
-            <div className="absolute left-0 top-4 w-40 rounded-xl bg-background p-4 text-navy shadow-xl"><div className="text-[10px] text-muted-foreground">Patients aujourd'hui</div><div className="flex items-end justify-between"><div><div className="text-2xl font-extrabold">124</div><div className="text-[10px] text-brand-green">+12% vs hier</div></div><BarChart3 className="h-7 w-7 text-navy" /></div></div>
-            <div className="absolute left-0 top-36 w-40 rounded-xl bg-background p-4 text-navy shadow-xl"><div className="text-[10px] text-muted-foreground">Taux de satisfaction</div><div className="flex items-center justify-between"><div className="text-2xl font-extrabold">98%</div><div className="h-8 w-8 rounded-full border-4 border-brand-green" /></div><span className="mt-1 inline-block rounded bg-green-soft px-2 text-[10px] font-semibold text-brand-green">Excellente</span></div>
-            <div className="absolute bottom-6 right-4 rounded-xl bg-background px-5 py-3 text-center text-sm text-navy shadow-xl">« Soigner avec humanité,<br />aujourd'hui et demain. »</div>
-          </div>
         </div>
       </section>
 
-      {/* REVIEWS */}
-      <section className="mx-auto max-w-7xl px-6 py-14">
+{/* REVIEWS */}
+      <section className="mx-auto max-w-7xl px-6 py-24">
         <div className="flex items-end justify-between">
-          <div><h2 className="text-3xl font-extrabold text-navy">Ils nous font confiance</h2><p className="mt-1 text-sm text-muted-foreground">Des centaines de patients nous font déjà confiance. Voici leurs témoignages.</p></div>
+          <div><h2 className="font-display text-4xl text-navy md:text-5xl">Ils nous font confiance</h2><p className="mt-1 text-sm text-muted-foreground">Des centaines de patients nous font déjà confiance. Voici leurs témoignages.</p></div>
           <a className="hidden items-center gap-2 rounded-lg border border-navy/30 px-4 py-2 text-xs font-semibold text-navy md:flex">Voir tous les avis<ArrowRight className="h-3 w-3" /></a>
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {reviews.map((r) => (
-            <div key={r.name} className="rounded-xl border bg-card p-6 shadow-sm">
+            <div key={r.name} className="rounded-3xl border bg-card p-8">
               <div className="flex items-center gap-3">
                 <div className="grid h-12 w-12 place-items-center rounded-full bg-blue-soft font-bold text-navy">{r.name[0]}</div>
                 <div><div className="font-bold text-navy">{r.name}</div><div className="text-xs text-muted-foreground">Yaoundé</div><div className="flex">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-3.5 w-3.5 fill-star text-star" />)}</div></div>
               </div>
-              <p className="mt-4 text-sm text-navy">{r.text}</p>
+              <p className="mt-5 font-display text-lg leading-relaxed text-navy">{r.text}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* MAP */}
-      <section className="mx-auto max-w-7xl px-6 pb-14">
+      <section className="mx-auto max-w-7xl px-6 pb-24">
         <div className="flex items-end justify-between">
-          <div><h2 className="text-3xl font-extrabold text-navy">Nous trouver à Yaoundé</h2><p className="mt-1 text-sm text-muted-foreground">Un accès facile, en plein cœur de la ville.</p></div>
-          <a href="https://maps.google.com/?q=Carrefour+TKC+Biyem-Assi+Yaoundé" target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-lg border border-navy/30 px-4 py-2 text-xs font-semibold text-navy md:flex">Obtenir l'itinéraire<ArrowRight className="h-3 w-3" /></a>
+          <div><h2 className="font-display text-4xl text-navy md:text-5xl">Nous trouver à Yaoundé</h2><p className="mt-1 text-sm text-muted-foreground">Un accès facile, en plein cœur de la ville.</p></div>
+          <a href="https://maps.app.goo.gl/uvtwHxjVvaJjNvnE6?g_st=aw" target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-lg border border-navy/30 px-4 py-2 text-xs font-semibold text-navy md:flex">Obtenir l'itinéraire<ArrowRight className="h-3 w-3" /></a>
         </div>
         <div className="mt-8 grid gap-5 lg:grid-cols-[2fr_1fr]">
           <div className="relative overflow-hidden rounded-xl border bg-background">
@@ -296,26 +254,18 @@ function Index() {
 }
 
 
-function SpecialtyCard({ icon: I, t, d, slug }: { icon: typeof Clock; t: string; d: string; slug?: string }) {
-  const cls = "flex gap-5 rounded-xl border bg-card p-6 hover:shadow-lg transition-shadow";
-  const inner = (
-    <>
-      <I className="h-10 w-10 text-brand-green shrink-0" strokeWidth={1.5} />
-      <div>
-        <h3 className="font-bold text-navy">{t}</h3>
-        <p className="text-sm text-muted-foreground">{d}</p>
-        {slug ? (
-          <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary underline">En savoir plus <ArrowRight className="h-4 w-4" /></span>
-        ) : (
-          <a href="#" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary underline">En savoir plus <ArrowRight className="h-4 w-4" /></a>
-        )}
+function SpecialtyCard({ icon: I, t, d, slug, img }: { icon: typeof Clock; t: string; d: string; slug: string; img: string }) {
+  return (
+    <Link to="/specialites/$slug" params={{ slug }} aria-label={`Voir la page ${t}`} className="group relative block overflow-hidden rounded-3xl border bg-card transition hover:shadow-luxe">
+      <div className="h-52 overflow-hidden"><img src={img} alt={t} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /></div>
+      <div className="relative p-7">
+        <div className="absolute -top-7 left-7 grid h-14 w-14 place-items-center rounded-2xl bg-brand-green text-brand-foreground shadow-luxe"><I className="h-6 w-6" /></div>
+        <h3 className="mt-4 font-display text-2xl text-navy">{t}</h3>
+        <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+        <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-green">En savoir plus <ArrowRight className="site-arrow h-4 w-4" /></span>
       </div>
-    </>
+    </Link>
   );
-
-  return slug
-    ? <Link to="/specialites/$slug" params={{ slug }} aria-label={`Voir la page ${t}`} className={cls}>{inner}</Link>
-    : <div className={cls}>{inner}</div>;
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {

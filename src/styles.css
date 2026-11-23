@@ -55,6 +55,7 @@
 
   /* Marque Solumed */
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
   --color-navy: var(--navy);
   --color-navy-foreground: var(--navy-foreground);
   --color-brand-green: var(--brand-green);
@@ -346,3 +347,7 @@ details[open]::details-content { block-size: auto; }
   .ticker-track { animation: none; }
   .ticker-copy, .ticker-toggle, .access-map-animation { display: none; }
 }
+/* Premium home accents */
+:root { --gold: oklch(0.78 0.11 80); --shadow-luxe: 0 30px 60px -30px color-mix(in oklab, var(--navy) 45%, transparent); }
+@theme inline { --color-gold: var(--gold); }
+@utility shadow-luxe { box-shadow: var(--shadow-luxe); }
