@@ -1,3 +1,4 @@
+import { useT, type L } from "@/lib/i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUp, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -39,12 +40,14 @@ export function usePageMotion(pathname: string) {
 }
 
 export function SiteControls() {
+  const t = useT();
   const bar = useRef<HTMLDivElement>(null);
   const [showTop, setShowTop] = useState(false);
   useEffect(() => {
     let frame = 0;
     let wasVisible = false;
     function update() {
+  const t = useT();
       frame = 0;
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -53,7 +56,8 @@ export function SiteControls() {
       const show = y > 400;
       if (show !== wasVisible) { setShowTop(show); wasVisible = show; }
     }
-    function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+    function schedule() {
+  const t = useT(); if (!frame) frame = requestAnimationFrame(update); }
     const resize = new ResizeObserver(schedule);
     resize.observe(document.body);
     update();
@@ -64,9 +68,9 @@ export function SiteControls() {
   return <>
     <div aria-hidden="true" ref={bar} className="reading-progress fixed inset-x-0 top-0 z-[45] h-0.5 origin-left bg-brand-green" />
     <div className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-30 flex flex-col items-center gap-2 lg:bottom-6 lg:right-6">
-      {showTop && <Button type="button" size="icon" variant="outline" className="site-pop size-10 rounded-full" aria-label="Retour en haut" title="Retour en haut" onClick={() => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}><ArrowUp /></Button>}
+      {showTop && <Button type="button" size="icon" variant="outline" className="site-pop size-10 rounded-full" aria-label={t("Retour en haut", "Back to top")} title={t("Retour en haut", "Back to top")} onClick={() => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}><ArrowUp /></Button>}
       <Button asChild size="icon" className="whatsapp-halo size-11 rounded-full bg-brand-green text-brand-foreground hover:bg-brand-green/90">
-        <a href="https://wa.me/237686204678" target="_blank" rel="noreferrer" aria-label="Écrire à Solumed sur WhatsApp" title="WhatsApp"><MessageCircle /></a>
+        <a href="https://wa.me/237686204678" target="_blank" rel="noreferrer" aria-label={t("Écrire à Solumed sur WhatsApp", "Message Solumed on WhatsApp")} title={t("WhatsApp", "WhatsApp")}><MessageCircle /></a>
       </Button>
     </div>
   </>;
@@ -83,6 +87,7 @@ export function CountUp({ value, suffix = "" }: { value: number; suffix?: ReactN
       observer.disconnect();
       const start = performance.now();
       function animate(now: number) {
+  const t = useT();
         const progress = Math.min(1, (now - start) / 650);
         setCurrent(Math.round(value * (1 - (1 - progress) ** 3)));
         if (progress < 1) frame = requestAnimationFrame(animate);
