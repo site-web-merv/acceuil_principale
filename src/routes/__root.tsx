@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { LangProvider } from "../lib/i18n";
 import { SiteControls, usePageMotion } from "../components/site/SiteMotion";
 
 function NotFoundComponent() {
@@ -127,8 +128,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div key={pathname} className="site-page"><Outlet /></div>
-      <SiteControls />
+      <LangProvider>
+        <div key={pathname} className="site-page"><Outlet /></div>
+        <SiteControls />
+      </LangProvider>
     </QueryClientProvider>
   );
 }
