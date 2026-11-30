@@ -1,4 +1,5 @@
 import { useT, pick, type L } from "@/lib/i18n";
+import { BrandLogo } from "@/components/site/BrandLogo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/navbar";
 
@@ -52,16 +53,7 @@ export const Route = createFileRoute("/specialites/")({
 });
 
 function Logo() {
-  const t = useT();
-  return (
-    <Link to="/" className="flex items-center gap-2">
-      <div className="relative h-9 w-9 rounded-full bg-primary">
-        <div className="absolute inset-y-2 left-[15px] w-1.5 rounded bg-primary-foreground" />
-        <div className="absolute inset-x-2 top-[15px] h-1.5 rounded bg-brand-green" />
-      </div>
-      <div className="leading-none"><div className="text-[10px] font-semibold text-brand-green">{t("Polyclinique", "Polyclinic")}</div><div className="text-lg font-extrabold text-navy">{t("Solumed", "Solumed")}</div></div>
-    </Link>
-  );
+  return <BrandLogo />;
 }
 
 function Card({ it, i }: { it: Item; i: number }) {

@@ -1,12 +1,12 @@
-# Polyclinic Design Match
+# Multilingual Website Refresh
 
-je veux que tu me reproduise exactement ce site web comme sur ce design sans rien modifier,meme image, meme design, meme couleurs. mais tu remplaces l'image de la policlinique du header par l'image reel ci . tu essaie de traiter cette image pour que ca cadre bien comme celle sur le design
+voici le lien github de mon projet :https://github.com/site-web-merv/acceuil_principale/. reccupere le j'ai commencer l'internationalisation a l'ingterieur mais il y'a des bug corrige ces bug pour que tout fonctionne normalement , cree un branche pour pousser tes modification sur github et on continuera a travailler sur le site au fur et a mesure
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/f60ad41d-70a2-48d2-8a4f-036e81397704).
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/9073ca0c-6e6d-4741-8f6a-bc82325ddd54).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.

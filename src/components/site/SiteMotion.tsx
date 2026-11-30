@@ -47,7 +47,6 @@ export function SiteControls() {
     let frame = 0;
     let wasVisible = false;
     function update() {
-  const t = useT();
       frame = 0;
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -56,8 +55,7 @@ export function SiteControls() {
       const show = y > 400;
       if (show !== wasVisible) { setShowTop(show); wasVisible = show; }
     }
-    function schedule() {
-  const t = useT(); if (!frame) frame = requestAnimationFrame(update); }
+    function schedule() { if (!frame) frame = requestAnimationFrame(update); }
     const resize = new ResizeObserver(schedule);
     resize.observe(document.body);
     update();
@@ -87,7 +85,6 @@ export function CountUp({ value, suffix = "" }: { value: number; suffix?: ReactN
       observer.disconnect();
       const start = performance.now();
       function animate(now: number) {
-  const t = useT();
         const progress = Math.min(1, (now - start) / 650);
         setCurrent(Math.round(value * (1 - (1 - progress) ** 3)));
         if (progress < 1) frame = requestAnimationFrame(animate);

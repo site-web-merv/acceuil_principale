@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { BrandLogo } from "@/components/site/BrandLogo";
 import { useRef, useState } from "react";
 import { Phone, CalendarDays, PlusCircle, Home, Stethoscope, Newspaper, Info, Mail, Monitor, ChevronDown } from "lucide-react";
 import { equipmentCategories } from "@/lib/equipments";
@@ -16,18 +17,7 @@ function LangSwitch() {
   );
 }
 
-const Logo = ({ light }: { light?: boolean }) => { const t = useT(); return (
-  <Link to="/" className="flex items-center gap-2">
-    <div className={`grid h-10 w-10 place-items-center rounded-full border-2 ${light ? "border-navy-foreground" : "border-brand-green"}`}>
-      <PlusCircle className={`h-6 w-6 ${light ? "text-navy-foreground" : "text-brand-green"}`} />
-    </div>
-    <div className="leading-tight">
-      <div className={`text-lg font-extrabold ${light ? "text-navy-foreground" : "text-navy"}`}>SOLUMED</div>
-      <div className={`text-xs ${light ? "text-navy-foreground/80" : "text-navy"}`}>Polyclinique Solumed</div>
-      <div className={`text-[9px] ${light ? "text-navy-foreground/60" : "text-muted-foreground"}`}>{t("Soins pour une vie meilleure", "Care for a better life")}</div>
-    </div>
-  </Link>
-); };
+const Logo = () => <BrandLogo />;
 
 export const desktopLinks = [
   { label: { fr: "Accueil", en: "Home" }, to: "/" },

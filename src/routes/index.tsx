@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BrandLogo } from "@/components/site/BrandLogo";
 import {
   Phone, CalendarDays, ArrowRight, PlusCircle, Stethoscope, Baby, Syringe,
   Clock, MapPin, MessageCircle, ChevronLeft, ChevronRight, Users, Monitor, HeartHandshake,
@@ -26,7 +27,7 @@ function useTr() {
   const { lang } = useLang();
   return (s: string) => (lang === "en" ? EN[s] ?? s : s);
 }
-import directionMap from "@/assets/solumed-direction-map.png.asset.json";
+import directionMap from "@/assets/solumed-direction-map.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,18 +49,7 @@ const Eyebrow = ({ children, light }: { children: React.ReactNode; light?: boole
 
 
 
-const Logo = ({ light }: { light?: boolean }) => { const tr = useTr(); return (
-  <div className="flex items-center gap-2">
-    <div className={`grid h-10 w-10 place-items-center rounded-full border-2 ${light ? "border-navy-foreground" : "border-brand-green"}`}>
-      <PlusCircle className={`h-6 w-6 ${light ? "text-navy-foreground" : "text-brand-green"}`} />
-    </div>
-    <div className="leading-tight">
-      <div className={`text-lg font-extrabold ${light ? "text-navy-foreground" : "text-navy"}`}>SOLUMED</div>
-      <div className={`text-xs ${light ? "text-navy-foreground/80" : "text-navy"}`}>Polyclinique Solumed</div>
-      <div className={`text-[9px] ${light ? "text-navy-foreground/60" : "text-muted-foreground"}`}>{tr("Soins pour une vie meilleure")}</div>
-    </div>
-  </div>
-); };
+const Logo = ({ light }: { light?: boolean }) => <BrandLogo light={!!light} link={false} />;
 const specialties = [
   { icon: Stethoscope, t: "Médecine générale", d: "Suivi médical pour tous les âges.", slug: "medecine-generale", img: spGen },
   { icon: Heart, t: "Cardiologie", d: "Un cœur en bonne santé, une vie meilleure.", slug: "cardiologie", img: spCardio },
@@ -223,7 +213,7 @@ function Index() {
         </div>
         <div className="mt-8 grid gap-5 lg:grid-cols-[2fr_1fr]">
           <div className="relative overflow-hidden rounded-xl border bg-background">
-            <img src={directionMap.url} alt={tr("Plan d'accès à la Polyclinique Solumed depuis le Carrefour TKC, Biyem-Assi")} loading="lazy" className="h-auto w-full" />
+            <img src={directionMap} alt={tr("Plan d'accès à la Polyclinique Solumed depuis le Carrefour TKC, Biyem-Assi")} loading="lazy" className="h-auto w-full" />
             <a href="https://maps.app.goo.gl/uvtwHxjVvaJjNvnE6?g_st=aw" target="_blank" rel="noreferrer" aria-label={tr("Ouvrir la Polyclinique La Solumed dans Google Maps")} title={tr("Ouvrir dans Google Maps")} className="absolute cursor-pointer" style={{ left: "30.9%", top: "77.6%", width: "8.7%", height: "14.1%" }} />
           </div>
           <div className="space-y-3">

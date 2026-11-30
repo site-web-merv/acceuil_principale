@@ -1,4 +1,5 @@
 import { useT, type L } from "@/lib/i18n";
+import { BrandLogo } from "@/components/site/BrandLogo";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { MapPin, Phone, Mail, Facebook, Twitter, Instagram, Youtube } from "lucide-react";
@@ -8,20 +9,7 @@ function Tr({ v }: { v: L }) {
   const t = useT(); return <>{t(v)}</>; }
 
 export function Logo({ light = false }: { light?: boolean }) {
-  const t = useT();
-  return (
-    <Link to="/" className="flex items-center gap-2">
-      <svg viewBox="0 0 40 40" className="h-9 w-9 shrink-0" aria-hidden>
-        <path d="M14 2h12v12h12v12H26v12H14V26H2V14h12z" className={light ? "fill-background" : "fill-navy"} />
-        <path d="M14 14h12v12H14z" className="fill-brand" />
-        <path d="M17 20h2l1.5-3 2 6 1.5-3h2" fill="none" strokeWidth="1.6" className="stroke-background" />
-      </svg>
-      <div className="leading-none">
-        <div className={`text-[10px] font-semibold ${light ? "text-background/80" : "text-navy/80"}`}>{t("Polyclinique", "Polyclinic")}</div>
-        <div className={`text-lg font-extrabold tracking-tight ${light ? "text-background" : "text-navy"}`}>{t("Solumed", "Solumed")}</div>
-      </div>
-    </Link>
-  );
+  return <BrandLogo light={light} />;
 }
 
 export function Header() {
