@@ -1,3 +1,4 @@
+import { pick, type L } from "@/lib/i18n";
 export const servicePaths = {
   Radiologie: "/specialites/radiologie",
   "Laboratoire Moderne": "/specialites/laboratoire",
@@ -10,6 +11,6 @@ export const servicePaths = {
   Rhumatologie: "/specialites/rhumatologie",
 } as const;
 
-export function getServicePath(name: string) {
-  return servicePaths[name as keyof typeof servicePaths];
+export function getServicePath(name: L) {
+  return servicePaths[pick(name, "fr") as keyof typeof servicePaths];
 }
