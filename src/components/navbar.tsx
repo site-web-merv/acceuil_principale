@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import { useRef, useState } from "react";
 import { Phone, CalendarDays, PlusCircle, Home, Stethoscope, Newspaper, Info, Mail, Monitor, ChevronDown } from "lucide-react";
-import { equipmentCategories } from "@/lib/equipments";
 import { Button } from "@/components/ui/button";
 import { useLang, useT } from "@/lib/i18n";
 
@@ -72,19 +71,7 @@ export function Navbar() {
         <Logo />
 
         <nav aria-label={t("Menu principal", "Main menu")} className="hidden items-center gap-4 text-sm font-medium text-navy lg:flex xl:gap-5">
-          {desktopLinks.map((l) => l.to === "/nos-equipements" ? (
-            <div key={l.to} className="relative flex items-center" onMouseEnter={() => setOpen(true)} onMouseLeave={() => { if (!document.activeElement?.closest("[data-equipment-submenu]")) setOpen(false); }}
-              onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
-              onKeyDown={(event) => { if (event.key === "Escape" && open) { event.stopPropagation(); toggle.current?.focus(); setOpen(false); } }}>
-              <Link to={l.to} search={{}} activeOptions={{ includeSearch: false }} className="nav-underline whitespace-nowrap py-2">{t(l.label)}</Link>
-              <Button ref={toggle} type="button" variant="ghost" size="icon" className="size-7" aria-label={t("Catégories d’équipements", "Equipment categories")} aria-expanded={open} aria-controls="equipment-submenu" onClick={() => setOpen((value) => !value)}><ChevronDown /></Button>
-              {open && <div id="equipment-submenu" data-equipment-submenu className="nav-flyout absolute left-0 top-full min-w-48 pt-2">
-                <ul className="rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg">
-                  {equipmentCategories.map(({ id, label, icon: Icon }) => <li key={id}><Link to="/nos-equipements" search={{ categorie: id }} onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-md px-3 py-2.5 hover:bg-blue-soft focus-visible:bg-blue-soft"><Icon className="size-4 text-brand-green" />{t(label)}</Link></li>)}
-                </ul>
-              </div>}
-            </div>
-          ) : (
+          {desktopLinks.map((l) => (
             <Link
               key={l.to}
               to={l.to}

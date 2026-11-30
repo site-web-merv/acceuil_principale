@@ -2,8 +2,8 @@
 
 # Cap
 
-Les patients de Yaoundé reçoivent les soins dont ils ont besoin à La Solumed.
+Les patients reçoivent à la polyclinique les soins dont ils ont besoin.
 
 ## Indicateur
 
-Patients qui envoient une demande de rendez-vous chaque mois
+Patients qui envoient une demande de contact ou de rendez-vous via le site chaque semaine

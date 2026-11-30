@@ -1,12 +1,12 @@
 # Multilingual Website Refresh
 
-voici le lien github de mon projet :https://github.com/site-web-merv/acceuil_principale/. reccupere le j'ai commencer l'internationalisation a l'ingterieur mais il y'a des bug corrige ces bug pour que tout fonctionne normalement , cree un branche pour pousser tes modification sur github et on continuera a travailler sur le site au fur et a mesure
+je veux qu'on fasse certaines modification sur mon site web ci:https://github.com/site-web-merv/multilingual-website-refresh. S'il te plait recupere le
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/9073ca0c-6e6d-4741-8f6a-bc82325ddd54).
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/e2889820-fd71-488b-ac72-b2590edf9ac5).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
