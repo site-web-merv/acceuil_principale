@@ -2,6 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { MapPin, Phone, Mail, Facebook, Twitter, Instagram, Youtube } from "lucide-react";
 import { Navbar, desktopLinks } from "../navbar";
+import { useT, type L } from "@/lib/i18n";
+
+function Tr({ v }: { v: L }) { const t = useT(); return <>{t(v)}</>; }
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
@@ -36,7 +39,7 @@ export function Footer() {
         <div>
           <h4 className="mb-3 text-sm font-bold">Liens rapides</h4>
           <ul className="space-y-1.5 text-sm text-background/75">
-            {desktopLinks.filter(({ to }) => to !== "/specialites").map(({ label, to }) => <li key={to}><Link to={to}>{label}</Link></li>)}
+            {desktopLinks.filter(({ to }) => to !== "/specialites").map(({ label, to }) => <li key={to}><Link to={to}><Tr v={label} /></Link></li>)}
           </ul>
         </div>
         <div>
