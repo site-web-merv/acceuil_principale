@@ -26,26 +26,64 @@ export function AboutPage() {
         <img src={team} alt={t("Équipe médicale Solumed", "Solumed medical team")} width={1600} height={704} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-navy/45" />
         <div className="relative mx-auto max-w-7xl px-5 py-24 text-center text-background md:py-32">
-          <h1 className="text-4xl font-extrabold md:text-5xl">{t("À propos de Polyclinique Solumed", "About Polyclinique Solumed")}</h1>
-          <p className="mt-3 text-lg">{t("Your health, our priority — depuis notre fondation", "Your health, our priority — since our founding")}</p>
+          <h1 className="text-4xl font-extrabold md:text-5xl">{t("À propos de la Polyclinique La Solumed", "About Polyclinique La Solumed")}</h1>
+          <p className="mt-3 text-lg">{t("Des soins de qualité pour tous", "Quality care for all")}</p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-12">
-        <h2 className="text-xl font-bold text-navy">{t("Notre mission, notre vision, nos valeurs", "Our mission, vision and values")}</h2>
-        <div className="mt-5 grid gap-5 md:grid-cols-3">
-          {[[UserRound, t("Notre Mission", "Our Mission"), t("Offrir des soins de qualité accessibles à tous les camerounais", "To provide quality care accessible to all Cameroonians")],
-            [Eye, t("Notre Vision", "Our Vision"), t("Devenir la polyclinique de référence à Yaoundé et au Cameroun", "To become the leading polyclinic in Yaoundé and Cameroon")],
-            [Heart, t("Nos Valeurs", "Our Values"), t("Excellence, Humanité, Innovation, Accessibilité", "Excellence, Compassion, Innovation, Accessibility")]].map(([I, labelText, d]: any) => (
-            <div key={labelText} className="rounded-lg bg-surface p-7 text-center">
-              <I className={`mx-auto h-8 w-8 text-brand ${labelText === t("Notre Vision", "Our Vision") ? "" : "fill-brand"}`} />
-              <h3 className="mt-3 font-bold text-navy">{labelText}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{t(d)}</p>
+      <section className="mx-auto max-w-4xl px-5 py-14">
+        <h2 className="text-2xl font-bold text-navy md:text-3xl">{t("Qui sommes-nous ?", "Who we are")}</h2>
+        <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground">
+          <p>{t("La Polyclinique La Solumed est un établissement de santé situé à Yaoundé, au Cameroun. Ouverte en avril 2026, elle s'inscrit dans une dynamique de proximité et d'accompagnement médical, avec pour ambition de contribuer à l'amélioration de l'accès aux soins de santé pour tous.", "Polyclinique La Solumed is a healthcare facility in Yaoundé, Cameroon. Opened in April 2026, it is built around proximity and medical support, with the ambition of helping improve access to healthcare for everyone.")}</p>
+          <p>{t("Née de la volonté de proposer un cadre de prise en charge médicale accueillant, accessible et adapté aux besoins de la population, la Polyclinique La Solumed place le patient au cœur de ses priorités.", "Founded to offer a welcoming, accessible medical setting suited to the needs of the population, Polyclinique La Solumed puts the patient at the heart of its priorities.")}</p>
+          <p>{t("Depuis son ouverture, elle développe progressivement son offre de services médicaux afin de répondre à différents besoins de santé, de la prévention au diagnostic, en passant par les consultations et le suivi médical.", "Since opening, it has steadily expanded its medical services to meet a range of health needs, from prevention and diagnosis to consultations and follow-up care.")}</p>
+          <p>{t("À travers ses différentes spécialités, notamment la radiologie, le laboratoire d'analyses médicales, la pharmacie interne, la chirurgie, l'urologie, la chirurgie orthopédique et la rhumatologie, La Solumed entend offrir aux patients un accompagnement médical diversifié.", "Through its specialties, including radiology, the medical laboratory, the in-house pharmacy, surgery, urology, orthopaedic surgery and rheumatology, La Solumed aims to offer patients diverse medical support.")}</p>
+          <p>{t("Plus qu'un établissement de soins, la Polyclinique La Solumed souhaite être un espace d'écoute, de confiance et de proximité, où chaque patient bénéficie d'une attention particulière.", "More than a care facility, Polyclinique La Solumed aims to be a place of listening, trust and closeness, where every patient receives special attention.")}</p>
+          <p className="font-semibold text-brand">{t("La Solumed : des soins de qualité pour tous.", "La Solumed: quality care for all.")}</p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-12">
+        <div className="grid gap-5 md:grid-cols-2">
+          <div className="rounded-lg bg-surface p-7">
+            <UserRound className="h-8 w-8 fill-brand text-brand" />
+            <h3 className="mt-3 text-lg font-bold text-navy">{t("Notre mission", "Our mission")}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("Contribuer à la préservation et à l'amélioration de la santé des populations à travers des prestations médicales de qualité, une prise en charge attentive, la prévention et la sensibilisation aux bonnes pratiques de santé.", "To help preserve and improve people's health through quality medical services, attentive care, prevention and awareness of good health practices.")}</p>
+          </div>
+          <div className="rounded-lg bg-surface p-7">
+            <Eye className="h-8 w-8 text-brand" />
+            <h3 className="mt-3 text-lg font-bold text-navy">{t("Notre vision", "Our vision")}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("Devenir une structure de référence dans le paysage sanitaire camerounais, reconnue pour la qualité de ses prestations, son professionnalisme, son accessibilité et la confiance qu'elle inspire aux patients.", "To become a leading healthcare facility in Cameroon, recognised for the quality of its services, its professionalism, its accessibility and the trust it inspires in patients.")}</p>
+          </div>
+        </div>
+        <h3 className="mt-10 flex items-center gap-2 text-xl font-bold text-navy"><Heart className="h-6 w-6 fill-brand text-brand" />{t("Nos valeurs", "Our values")}</h3>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {([
+            [t("Professionnalisme", "Professionalism"), t("Mettre les compétences et le savoir-faire de nos équipes au service des patients.", "Putting our teams' skills and expertise at the service of patients.")],
+            [t("Écoute", "Listening"), t("Accorder une attention particulière aux besoins et aux préoccupations de chaque patient.", "Paying close attention to each patient's needs and concerns.")],
+            [t("Respect", "Respect"), t("Garantir un accueil respectueux de la dignité et de la confidentialité de chacun.", "Ensuring a welcome that respects everyone's dignity and confidentiality.")],
+            [t("Qualité", "Quality"), t("Rechercher constamment l'amélioration de nos prestations et de notre organisation.", "Constantly seeking to improve our services and organisation.")],
+            [t("Proximité", "Proximity"), t("Favoriser une relation humaine et accessible avec les populations.", "Fostering a human, accessible relationship with the community.")],
+          ] as const).map(([n, d]) => (
+            <div key={n} className="rounded-lg border border-border bg-card p-5 shadow-card">
+              <CheckCircle2 className="h-6 w-6 fill-brand text-background" />
+              <div className="mt-2 font-bold text-navy">{n}</div>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{d}</p>
             </div>
           ))}
         </div>
       </section>
 
+      <section className="bg-surface">
+        <div className="mx-auto max-w-4xl px-5 py-14 text-center">
+          <h2 className="text-2xl font-bold text-navy md:text-3xl">{t("Notre engagement", "Our commitment")}</h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">{t("À la Polyclinique La Solumed, nous sommes convaincus que la santé ne se limite pas au traitement des maladies. Elle passe également par la prévention, l'information, l'écoute et l'accompagnement.", "At Polyclinique La Solumed, we believe health is not just about treating illness. It also means prevention, information, listening and support.")}</p>
+          <p className="mt-3 leading-relaxed text-muted-foreground">{t("C'est pourquoi nous nous engageons à promouvoir une approche humaine de la santé, dans laquelle chaque patient mérite attention, respect et considération.", "That is why we are committed to a human approach to health, in which every patient deserves attention, respect and consideration.")}</p>
+          <p className="mt-6 font-extrabold tracking-wide text-navy">POLYCLINIQUE LA SOLUMED <span className="font-semibold text-brand">– {t("Soins de qualité pour tous.", "Quality care for all.")}</span></p>
+        </div>
+      </section>
+
+      <div className="h-12" />
       <section className="mx-auto max-w-7xl px-5 pb-12">
         <h2 className="text-xl font-bold text-navy">{t("Nos chiffres clés", "Key figures")}</h2>
         <div className="mt-6 grid grid-cols-2 gap-6 text-center md:grid-cols-4">
