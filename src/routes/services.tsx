@@ -2,6 +2,6 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/services")({
   beforeLoad: () => {
-    throw redirect({ to: "/a-propos" });
+    throw redirect({ to: "/nos-services" });
   },
 });

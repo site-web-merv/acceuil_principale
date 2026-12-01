@@ -14,6 +14,7 @@ import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as ActualitesRouteImport } from './routes/actualites'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as NosEquipementsRouteImport } from './routes/nos-equipements'
+import { Route as NosServicesRouteImport } from './routes/nos-services'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SpecialitesIndexRouteImport } from './routes/specialites.index'
 import { Route as SpecialitesSlugRouteImport } from './routes/specialites.$slug'
@@ -51,6 +52,11 @@ const ContactRoute = ContactRouteImport.update({
 const NosEquipementsRoute = NosEquipementsRouteImport.update({
   id: '/nos-equipements',
   path: '/nos-equipements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NosServicesRoute = NosServicesRouteImport.update({
+  id: '/nos-services',
+  path: '/nos-services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/actualites': typeof ActualitesRoute
   '/contact': typeof ContactRoute
   '/nos-equipements': typeof NosEquipementsRoute
+  '/nos-services': typeof NosServicesRoute
   '/services': typeof ServicesRoute
   '/specialites/$slug': typeof SpecialitesSlugRoute
   '/specialites/chirurgie': typeof SpecialitesChirurgieRoute
@@ -146,6 +153,7 @@ export interface FileRoutesByTo {
   '/actualites': typeof ActualitesRoute
   '/contact': typeof ContactRoute
   '/nos-equipements': typeof NosEquipementsRoute
+  '/nos-services': typeof NosServicesRoute
   '/services': typeof ServicesRoute
   '/specialites/$slug': typeof SpecialitesSlugRoute
   '/specialites/chirurgie': typeof SpecialitesChirurgieRoute
@@ -167,6 +175,7 @@ export interface FileRoutesById {
   '/actualites': typeof ActualitesRoute
   '/contact': typeof ContactRoute
   '/nos-equipements': typeof NosEquipementsRoute
+  '/nos-services': typeof NosServicesRoute
   '/services': typeof ServicesRoute
   '/specialites/$slug': typeof SpecialitesSlugRoute
   '/specialites/chirurgie': typeof SpecialitesChirurgieRoute
@@ -189,6 +198,7 @@ export interface FileRouteTypes {
     | '/actualites'
     | '/contact'
     | '/nos-equipements'
+    | '/nos-services'
     | '/services'
     | '/specialites/$slug'
     | '/specialites/chirurgie'
@@ -209,6 +219,7 @@ export interface FileRouteTypes {
     | '/actualites'
     | '/contact'
     | '/nos-equipements'
+    | '/nos-services'
     | '/services'
     | '/specialites/$slug'
     | '/specialites/chirurgie'
@@ -229,6 +240,7 @@ export interface FileRouteTypes {
     | '/actualites'
     | '/contact'
     | '/nos-equipements'
+    | '/nos-services'
     | '/services'
     | '/specialites/$slug'
     | '/specialites/chirurgie'
@@ -250,6 +262,7 @@ export interface RootRouteChildren {
   ActualitesRoute: typeof ActualitesRoute
   ContactRoute: typeof ContactRoute
   NosEquipementsRoute: typeof NosEquipementsRoute
+  NosServicesRoute: typeof NosServicesRoute
   ServicesRoute: typeof ServicesRoute
   SpecialitesSlugRoute: typeof SpecialitesSlugRoute
   SpecialitesChirurgieRoute: typeof SpecialitesChirurgieRoute
@@ -300,6 +313,13 @@ declare module '@tanstack/react-router' {
       path: '/nos-equipements'
       fullPath: '/nos-equipements'
       preLoaderRoute: typeof NosEquipementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nos-services': {
+      id: '/nos-services'
+      path: '/nos-services'
+      fullPath: '/nos-services'
+      preLoaderRoute: typeof NosServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -402,6 +422,7 @@ const rootRouteChildren: RootRouteChildren = {
   ActualitesRoute: ActualitesRoute,
   ContactRoute: ContactRoute,
   NosEquipementsRoute: NosEquipementsRoute,
+  NosServicesRoute: NosServicesRoute,
   ServicesRoute: ServicesRoute,
   SpecialitesSlugRoute: SpecialitesSlugRoute,
   SpecialitesChirurgieRoute: SpecialitesChirurgieRoute,

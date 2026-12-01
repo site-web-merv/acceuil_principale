@@ -22,7 +22,7 @@ const Logo = () => <BrandLogo />;
 export const desktopLinks = [
   { label: { fr: "Accueil", en: "Home" }, to: "/" },
   { label: { fr: "Nos spécialités", en: "Specialties" }, to: "/specialites" },
-  { label: { fr: "Nos services", en: "Services" }, to: "/services" },
+  { label: { fr: "Nos services", en: "Services" }, to: "/nos-services" },
   { label: { fr: "Nos équipements", en: "Equipment" }, to: "/nos-equipements" },
   { label: { fr: "À propos", en: "About" }, to: "/a-propos" },
   { label: { fr: "Actualités", en: "News" }, to: "/actualites" },
