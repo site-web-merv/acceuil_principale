@@ -17,7 +17,7 @@ import hospital from "@/assets/hospital.jpg";
 import { Navbar } from "@/components/navbar";
 
 
-type Svc = { t: L; p: L; img: string; items: L[] };
+type Svc = { t: L; img: string; items: L[] };
 type Sp = {
   name: L; icon: typeof Brain; img: string; tagline: L; intro: L; whatTitle: L; what: L;
   services: Svc[]; who: L; signs: L[]; ctaSub: L; related: { t: L; d: L; icon: typeof Brain; slug?: string }[];
@@ -30,9 +30,9 @@ const data: Record<string, Sp> = {
     whatTitle: { fr: "Qu'est-ce que la cardiologie ?", en: "What is cardiology?" },
     what: { fr: "La cardiologie est la spécialité médicale qui s'occupe du cœur et des vaisseaux sanguins. Elle permet de prévenir, diagnostiquer et traiter les maladies cardiovasculaires pour une meilleure qualité de vie.", en: "Cardiology is the medical specialty focused on the heart and blood vessels. It helps prevent, diagnose and treat cardiovascular disease for a better quality of life." },
     services: [
-      { t: { fr: "Consultation Cardiologique", en: "Cardiology Consultation" }, p: { fr: "À partir de 15 000 FCFA", en: "From 15 000 FCFA" }, img: heroDoctor, items: [{ fr: "ECG inclus", en: "ECG included" }, { fr: "Bilan cardiovasculaire complet", en: "Comprehensive cardiovascular assessment" }] },
-      { t: { fr: "Électrocardiogramme (ECG)", en: "Electrocardiogram (ECG)" }, p: { fr: "À partir de 10 000 FCFA", en: "From 10 000 FCFA" }, img: nurse, items: [{ fr: "15 minutes", en: "15 minutes" }, { fr: "Résultats immédiats", en: "Immediate results" }, { fr: "Lecture par cardiologue", en: "Interpreted by a cardiologist" }] },
-      { t: { fr: "Échocardiographie", en: "Echocardiography" }, p: { fr: "À partir de 25 000 FCFA", en: "From 25 000 FCFA" }, img: radiology, items: [{ fr: "Imagerie temps réel", en: "Real-time imaging" }, { fr: "Sans radiation", en: "Radiation-free" }] },
+      { t: { fr: "Consultation Cardiologique", en: "Cardiology Consultation" }, img: heroDoctor, items: [{ fr: "ECG inclus", en: "ECG included" }, { fr: "Bilan cardiovasculaire complet", en: "Comprehensive cardiovascular assessment" }] },
+      { t: { fr: "Électrocardiogramme (ECG)", en: "Electrocardiogram (ECG)" }, img: nurse, items: [{ fr: "15 minutes", en: "15 minutes" }, { fr: "Résultats immédiats", en: "Immediate results" }, { fr: "Lecture par cardiologue", en: "Interpreted by a cardiologist" }] },
+      { t: { fr: "Échocardiographie", en: "Echocardiography" }, img: radiology, items: [{ fr: "Imagerie temps réel", en: "Real-time imaging" }, { fr: "Sans radiation", en: "Radiation-free" }] },
     ],
     who: { fr: "un cardiologue", en: "a cardiologist" }, signs: [{ fr: "Douleur thoracique", en: "Chest pain" }, { fr: "Essoufflement anormal", en: "Unusual shortness of breath" }, { fr: "Palpitations", en: "Palpitations" }, { fr: "Vertiges", en: "Dizziness" }, { fr: "Hypertension", en: "High blood pressure" }],
     ctaSub: { fr: "Un cœur en bonne santé pour un meilleur demain.", en: "A healthy heart for a better tomorrow." },
@@ -48,9 +48,9 @@ const data: Record<string, Sp> = {
     whatTitle: { fr: "Qu'est-ce que la neurologie ?", en: "What is neurology?" },
     what: { fr: "La neurologie est la spécialité médicale qui s'occupe du cerveau, de la moelle épinière et du système nerveux. Elle permet de diagnostiquer et traiter les troubles neurologiques pour préserver vos capacités et améliorer votre qualité de vie.", en: "Neurology is the medical specialty focused on the brain, spinal cord and nervous system. It helps diagnose and treat neurological conditions to preserve your abilities and improve your quality of life." },
     services: [
-      { t: { fr: "Consultation Neurologique", en: "Neurology Consultation" }, p: { fr: "À partir de 15 000 FCFA", en: "From 15 000 FCFA" }, img: heroDoctor, items: [{ fr: "Examen neurologique complet", en: "Comprehensive neurological examination" }, { fr: "Plan de prise en charge personnalisé", en: "Personalised care plan" }] },
-      { t: { fr: "Électroencéphalogramme (EEG)", en: "Electroencephalogram (EEG)" }, p: { fr: "À partir de 25 000 FCFA", en: "From 25 000 FCFA" }, img: nurse, items: [{ fr: "Enregistrement de l'activité cérébrale", en: "Recording brain activity" }, { fr: "Lecture par neurologue", en: "Interpreted by a neurologist" }] },
-      { t: { fr: "Suivi Maladies Neurologiques", en: "Neurological Condition Follow-up" }, p: { fr: "Prix sur devis", en: "Price on request" }, img: radiology, items: [{ fr: "Épilepsie", en: "Epilepsy" }, { fr: "Parkinson", en: "Parkinson's disease" }, { fr: "Migraines chroniques", en: "Chronic migraines" }, { fr: "Autres troubles neurologiques", en: "Other neurological conditions" }] },
+      { t: { fr: "Consultation Neurologique", en: "Neurology Consultation" }, img: heroDoctor, items: [{ fr: "Examen neurologique complet", en: "Comprehensive neurological examination" }, { fr: "Plan de prise en charge personnalisé", en: "Personalised care plan" }] },
+      { t: { fr: "Électroencéphalogramme (EEG)", en: "Electroencephalogram (EEG)" }, img: nurse, items: [{ fr: "Enregistrement de l'activité cérébrale", en: "Recording brain activity" }, { fr: "Lecture par neurologue", en: "Interpreted by a neurologist" }] },
+      { t: { fr: "Suivi Maladies Neurologiques", en: "Neurological Condition Follow-up" }, img: radiology, items: [{ fr: "Épilepsie", en: "Epilepsy" }, { fr: "Parkinson", en: "Parkinson's disease" }, { fr: "Migraines chroniques", en: "Chronic migraines" }, { fr: "Autres troubles neurologiques", en: "Other neurological conditions" }] },
     ],
     who: { fr: "un neurologue", en: "a neurologist" }, signs: [{ fr: "Maux de tête intenses", en: "Severe headaches" }, { fr: "Pertes de mémoire", en: "Memory loss" }, { fr: "Convulsions", en: "Seizures" }, { fr: "Engourdissements", en: "Numbness" }, { fr: "Troubles de la vision", en: "Vision problems" }],
     ctaSub: { fr: "Votre santé neurologique, notre priorité.", en: "Your neurological health, our priority." },
@@ -66,9 +66,9 @@ const data: Record<string, Sp> = {
     whatTitle: { fr: "Qu'est-ce que la médecine interne ?", en: "What is internal medicine?" },
     what: { fr: "La médecine interne est une spécialité qui prend en charge l'adulte dans sa globalité. Elle s'intéresse à l'ensemble des organes et systèmes pour diagnostiquer et traiter les maladies parfois complexes, en assurant un suivi coordonné et personnalisé.", en: "Internal medicine provides comprehensive care for adults. It considers all organs and body systems to diagnose and treat conditions that can be complex, with coordinated, personalised follow-up." },
     services: [
-      { t: { fr: "Bilan de Santé Complet", en: "Comprehensive Health Check" }, p: { fr: "À partir de 40 000 FCFA", en: "From 40 000 FCFA" }, img: vaccine, items: [{ fr: "Bilan sanguin complet", en: "Full blood panel" }, { fr: "Examen clinique", en: "Clinical examination" }, { fr: "Compte-rendu détaillé", en: "Detailed report" }] },
-      { t: { fr: "Diabète & Maladies Chroniques", en: "Diabetes & Chronic Conditions" }, p: { fr: "12 000 FCFA / consultation", en: "12 000 FCFA / consultation" }, img: nurse, items: [{ fr: "Suivi personnalisé", en: "Personalised follow-up" }, { fr: "Équilibre du traitement", en: "Treatment optimisation" }, { fr: "Conseils hygiéno-diététiques", en: "Lifestyle and dietary advice" }] },
-      { t: { fr: "Maladies Infectieuses", en: "Infectious Diseases" }, p: { fr: "À partir de 10 000 FCFA", en: "From 10 000 FCFA" }, img: heroDoctor, items: [{ fr: "Diagnostic précis", en: "Accurate diagnosis" }, { fr: "Traitement adapté", en: "Appropriate treatment" }, { fr: "Suivi médical", en: "Medical follow-up" }] },
+      { t: { fr: "Bilan de Santé Complet", en: "Comprehensive Health Check" }, img: vaccine, items: [{ fr: "Bilan sanguin complet", en: "Full blood panel" }, { fr: "Examen clinique", en: "Clinical examination" }, { fr: "Compte-rendu détaillé", en: "Detailed report" }] },
+      { t: { fr: "Diabète & Maladies Chroniques", en: "Diabetes & Chronic Conditions" }, img: nurse, items: [{ fr: "Suivi personnalisé", en: "Personalised follow-up" }, { fr: "Équilibre du traitement", en: "Treatment optimisation" }, { fr: "Conseils hygiéno-diététiques", en: "Lifestyle and dietary advice" }] },
+      { t: { fr: "Maladies Infectieuses", en: "Infectious Diseases" }, img: heroDoctor, items: [{ fr: "Diagnostic précis", en: "Accurate diagnosis" }, { fr: "Traitement adapté", en: "Appropriate treatment" }, { fr: "Suivi médical", en: "Medical follow-up" }] },
     ],
     who: { fr: "un interniste", en: "an internal medicine specialist" }, signs: [{ fr: "Fièvre persistante", en: "Persistent fever" }, { fr: "Fatigue inexpliquée", en: "Unexplained fatigue" }, { fr: "Perte de poids", en: "Weight loss" }, { fr: "Troubles digestifs", en: "Digestive problems" }, { fr: "Maladies chroniques non équilibrées", en: "Poorly controlled chronic conditions" }],
     ctaSub: { fr: "Une prise en charge complète, au service de votre santé.", en: "Comprehensive care for your health." },
@@ -84,10 +84,10 @@ const data: Record<string, Sp> = {
     whatTitle: { fr: "Qu'est-ce que la médecine générale ?", en: "What is general medicine?" },
     what: { fr: "La médecine générale est votre premier point de contact dans le parcours de soins. Elle assure la prévention, le diagnostic et le traitement des maladies courantes, et vous accompagne, vous et votre famille, à toutes les étapes de votre vie.", en: "General medicine is your first point of contact in your healthcare journey. It provides prevention, diagnosis and treatment of common conditions, supporting you and your family at every stage of life." },
     services: [
-      { t: { fr: "Consultation Générale", en: "General Consultation" }, p: { fr: "À partir de 7 000 FCFA", en: "From 7 000 FCFA" }, img: heroDoctor, items: [{ fr: "Sans rendez-vous", en: "Walk-in appointments" }, { fr: "Résultats rapides", en: "Fast results" }, { fr: "Ordonnance incluse", en: "Prescription included" }] },
-      { t: { fr: "Certificat Médical", en: "Medical Certificate" }, p: { fr: "5 000 FCFA", en: "5 000 FCFA" }, img: hospital, items: [{ fr: "Certificat pour école, travail, sport…", en: "Certificate for school, work, sport…" }, { fr: "Délivrance rapide", en: "Prompt issue" }] },
-      { t: { fr: "Bilan Pré-emploi", en: "Pre-employment Health Check" }, p: { fr: "20 000 FCFA", en: "20 000 FCFA" }, img: nurse, items: [{ fr: "Examen clinique", en: "Clinical examination" }, { fr: "Analyses selon poste", en: "Tests tailored to the role" }, { fr: "Rapport médical", en: "Medical report" }] },
-      { t: { fr: "Suivi Maladies Courantes", en: "Common Condition Follow-up" }, p: { fr: "7 000 FCFA", en: "7 000 FCFA" }, img: vaccine, items: [{ fr: "Infections, grippe, paludisme…", en: "Infections, flu, malaria…" }, { fr: "Suivi et conseils", en: "Follow-up and advice" }] },
+      { t: { fr: "Consultation Générale", en: "General Consultation" }, img: heroDoctor, items: [{ fr: "Sans rendez-vous", en: "Walk-in appointments" }, { fr: "Résultats rapides", en: "Fast results" }, { fr: "Ordonnance incluse", en: "Prescription included" }] },
+      { t: { fr: "Certificat Médical", en: "Medical Certificate" }, img: hospital, items: [{ fr: "Certificat pour école, travail, sport…", en: "Certificate for school, work, sport…" }, { fr: "Délivrance rapide", en: "Prompt issue" }] },
+      { t: { fr: "Bilan Pré-emploi", en: "Pre-employment Health Check" }, img: nurse, items: [{ fr: "Examen clinique", en: "Clinical examination" }, { fr: "Analyses selon poste", en: "Tests tailored to the role" }, { fr: "Rapport médical", en: "Medical report" }] },
+      { t: { fr: "Suivi Maladies Courantes", en: "Common Condition Follow-up" }, img: vaccine, items: [{ fr: "Infections, grippe, paludisme…", en: "Infections, flu, malaria…" }, { fr: "Suivi et conseils", en: "Follow-up and advice" }] },
     ],
     who: { fr: "un médecin généraliste", en: "a general practitioner" }, signs: [{ fr: "Fièvre", en: "Fever" }, { fr: "Douleurs (ventre, tête, dos…)", en: "Pain (abdomen, head, back…)" }, { fr: "Infections courantes", en: "Common infections" }, { fr: "Tout problème de santé", en: "Any health concern" }],
     ctaSub: { fr: "Des soins de proximité pour toute la famille.", en: "Local care for the whole family." },
@@ -162,7 +162,6 @@ function Page() {
               <img src={s.img} alt={t(s.t)} loading="lazy" className="h-44 w-full object-cover" />
               <div className="p-5">
                 <h3 className="font-bold text-navy">{t(s.t)}</h3>
-                <span className="mt-3 inline-block rounded-md bg-navy text-navy-foreground px-3 py-1.5 text-xs font-semibold">{t(s.p)}</span>
                 <ul className="mt-4 space-y-2 text-sm text-navy">
                   {s.items.map((x) => <li key={pick(x, "fr")} className="flex gap-2"><CheckCircle2 className="h-4 w-4 text-brand-green shrink-0 mt-0.5" />{t(x)}</li>)}
                 </ul>

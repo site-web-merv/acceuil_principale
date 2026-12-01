@@ -53,7 +53,7 @@ export function SpecialtyPage({ s }: { s: Specialty }) {
           <div className={`mt-5 grid gap-4 sm:grid-cols-2 ${s.services.length === 3 ? "xl:grid-cols-3" : ""}`}>
             {s.services.map((srv, i) => <article key={pick(srv.title, "fr")} className="group service-link flex flex-col overflow-hidden rounded-lg border bg-card">
               <div className="overflow-hidden"><img src={i % 2 === 0 ? s.hero : detail.image} alt={i % 2 === 0 ? t(`Illustration du service ${t(s.name)}`, `Illustration of the ${t(s.name)} service`) : t(detail.imageAlt)} loading="lazy" width={1024} height={768} className="specialty-photo aspect-[16/10] w-full object-cover object-top" /></div>
-              <div className="flex flex-1 flex-col p-4"><h3 className="text-sm font-bold leading-5">{t(srv.title)}</h3><p className="mt-2 flex-1 text-xs leading-6 text-muted-foreground">{t(detail.descriptions[i] ?? "")}</p><div className="mt-4 border-t pt-3">{srv.note && <p className="mb-1 text-[11px] text-muted-foreground">{t(srv.note)}</p>}{srv.price && <span className="text-base font-extrabold text-brand-green">{t(srv.price)}</span>}</div></div>
+              <div className="flex flex-1 flex-col p-4"><h3 className="text-sm font-bold leading-5">{t(srv.title)}</h3><p className="mt-2 flex-1 text-xs leading-6 text-muted-foreground">{t(detail.descriptions[i] ?? "")}</p>{srv.note && <div className="mt-4 border-t pt-3"><p className="text-[11px] text-muted-foreground">{t(srv.note)}</p></div>}</div>
             </article>)}
           </div>
         </section>

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import {
   Phone, CalendarDays, ArrowRight, PlusCircle, Stethoscope, Baby, Syringe,
@@ -96,6 +97,21 @@ function Index() {
         </div>
       </div>
 
+      {/* STEPS */}
+      <section className="mx-auto max-w-7xl px-6 pt-24">
+        <div className="text-center"><Eyebrow>{tr("Simple et rapide")}</Eyebrow><h2 className="mt-3 font-display text-4xl text-navy md:text-5xl">{tr("Votre parcours de soins")}</h2></div>
+        <div className="mt-12 grid gap-6 md:grid-cols-4">
+          {[{ i: CalendarDays, t: "Prenez rendez-vous", d: "En ligne, par téléphone ou sur WhatsApp." }, { i: Phone, t: "Confirmation", d: "Notre équipe vous rappelle pour fixer l'heure." }, { i: Stethoscope, t: "Consultation", d: "Un spécialiste vous reçoit et vous examine." }, { i: HeartHandshake, t: "Suivi", d: "Résultats, traitement et suivi personnalisé." }].map(({ i: I, t, d }, k) => (
+            <div key={t} className="relative rounded-3xl border bg-card p-7 transition hover:-translate-y-1 hover:shadow-luxe">
+              <span className="absolute right-6 top-5 font-display text-5xl text-navy/10">0{k + 1}</span>
+              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-blue-soft text-navy"><I className="h-5 w-5" /></div>
+              <h3 className="mt-5 font-display text-xl text-navy">{tr(t)}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{tr(d)}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* SPECIALTIES — photo cards */}
       <section id="specialites" className="mx-auto max-w-7xl px-6 py-24">
         <div className="grid gap-6 md:grid-cols-2 md:items-end">
@@ -161,8 +177,10 @@ function Index() {
       </section>
 
       {/* RDV */}
-      <section id="rdv" className="bg-blue-soft">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 lg:grid-cols-[1fr_1.3fr]">
+      <section id="rdv" className="relative overflow-hidden bg-blue-soft">
+        <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-brand-green/15 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-navy/10 blur-3xl" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <Eyebrow>{tr("Prenez rendez-vous")}</Eyebrow>
             <h2 className="mt-3 font-display text-4xl text-navy md:text-5xl">{tr("Un rendez-vous en quelques clics")}</h2>
@@ -172,17 +190,12 @@ function Index() {
                 <li key={x} className="flex items-center gap-3"><CheckCircle2 className="h-5 w-5 text-brand-green" /> {tr(x)}</li>
               ))}
             </ul>
+            <div className="mt-10 grid gap-3 sm:grid-cols-2">
+              <a href="tel:+237652467154" className="flex items-center gap-3 rounded-2xl bg-card p-4 shadow-sm transition hover:shadow-luxe"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy text-navy-foreground"><Phone className="h-4 w-4" /></span><span className="min-w-0 text-xs"><b className="block text-navy">{tr("Par téléphone")}</b><span className="text-muted-foreground">+237 652 467 154</span></span></a>
+              <a href="https://wa.me/237686204678" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-2xl bg-card p-4 shadow-sm transition hover:shadow-luxe"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-green text-brand-foreground"><MessageCircle className="h-4 w-4" /></span><span className="min-w-0 text-xs"><b className="block text-navy">WhatsApp</b><span className="text-muted-foreground">+237 686 204 678</span></span></a>
+            </div>
           </div>
-          <form onSubmit={(e) => { e.preventDefault(); alert(tr("Votre demande de rendez-vous a été envoyée !")); }} className="grid gap-5 rounded-3xl bg-card p-8 shadow-luxe sm:grid-cols-2">
-            <Field label={tr("Nom complet")}><input required placeholder={tr("Votre nom complet")} className="input" /></Field>
-            <Field label={tr("Numéro de téléphone")}><input required placeholder={tr("+237 6XX XX XX XX")} className="input" /></Field>
-            <Field label={tr("Spécialité")}>
-              <select required className="input" defaultValue=""><option value="" disabled>{tr("Choisissez une spécialité")}</option>{specialties.map((s) => <option key={s.t} value={s.t}>{tr(s.t)}</option>)}</select>
-            </Field>
-            <Field label={tr("Date souhaitée")}><input required type="date" className="input" /></Field>
-            <button className="inline-flex items-center justify-center gap-2 rounded-full bg-navy py-4 text-sm font-semibold text-navy-foreground sm:col-span-2"><CalendarDays className="h-4 w-4" /> {tr("Envoyer ma demande")}</button>
-            <p className="flex items-center justify-center gap-1 text-center text-xs text-muted-foreground sm:col-span-2"><Lock className="h-3 w-3" /> {tr("Vos informations sont sécurisées et confidentielles.")}</p>
-          </form>
+          <AppointmentForm />
         </div>
       </section>
 
@@ -201,6 +214,33 @@ function Index() {
               </div>
               <p className="mt-5 font-display text-lg leading-relaxed text-navy">{tr(r.text)}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* EMERGENCY */}
+      <section className="mx-auto max-w-7xl px-6 pb-24">
+        <div className="grid items-center gap-6 rounded-[2rem] bg-navy-deep p-10 text-navy-foreground md:grid-cols-[auto_1fr_auto] md:p-12">
+          <div className="grid h-16 w-16 place-items-center rounded-2xl bg-destructive text-primary-foreground"><Zap className="h-7 w-7" /></div>
+          <div><h2 className="font-display text-3xl md:text-4xl">{tr("Une urgence ? Nous sommes là 24h/24")}</h2><p className="mt-2 text-navy-foreground/75">{tr("Notre service d'urgence et de garde vous accueille jour et nuit, 7j/7.")}</p></div>
+          <a href="tel:+237652467154" className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-green px-7 py-4 text-sm font-semibold text-brand-foreground"><Phone className="h-4 w-4" /> +237 652 467 154</a>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="mx-auto max-w-4xl px-6 pb-24">
+        <div className="text-center"><Eyebrow>{tr("Questions fréquentes")}</Eyebrow><h2 className="mt-3 font-display text-4xl text-navy md:text-5xl">{tr("Vous avez des questions ?")}</h2></div>
+        <div className="mt-10 space-y-3">
+          {[
+            { q: "Quels sont vos horaires ?", a: "Les consultations ont lieu de 7h00 à 20h00. Les urgences sont ouvertes 24h/24 et 7j/7." },
+            { q: "Comment prendre rendez-vous ?", a: "Remplissez le formulaire en ligne, appelez-nous ou écrivez-nous sur WhatsApp. Nous vous rappelons pour confirmer." },
+            { q: "Les vaccins sont-ils gratuits pour les enfants ?", a: "Oui, les vaccins sont gratuits pour les enfants de 0 à 5 ans." },
+            { q: "Où se trouve la polyclinique ?", a: "Au Carrefour TKC, Entrée Prodige, à 100 m du goudron, Biyem-Assi, Yaoundé." },
+          ].map((f) => (
+            <details key={f.q} className="group rounded-2xl border bg-card p-6 open:shadow-luxe">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-navy">{tr(f.q)}<ChevronRight className="h-4 w-4 shrink-0 transition group-open:rotate-90" /></summary>
+              <p className="mt-3 text-sm text-muted-foreground">{tr(f.a)}</p>
+            </details>
           ))}
         </div>
       </section>
@@ -264,6 +304,54 @@ function SpecialtyCard({ icon: I, t, d, slug, img }: { icon: typeof Clock; t: st
         <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-green">{tr("En savoir plus")} <ArrowRight className="site-arrow h-4 w-4" /></span>
       </div>
     </Link>
+  );
+}
+
+const slots = ["Matin", "Après-midi", "Soir"];
+
+function AppointmentForm() {
+  const tr = useTr();
+  const [slot, setSlot] = useState("Matin");
+  const [sent, setSent] = useState(false);
+  const inp = "w-full rounded-xl border border-input bg-background py-3 pl-11 pr-4 text-sm text-navy outline-hidden transition placeholder:text-muted-foreground focus:border-brand-green focus:ring-3 focus:ring-brand-green/20";
+  const ico = "pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground";
+  return (
+    <div className="overflow-hidden rounded-[2rem] bg-card shadow-luxe ring-1 ring-border">
+      <div className="flex items-center gap-4 bg-navy px-8 py-6 text-navy-foreground">
+        <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-green text-brand-foreground"><CalendarDays className="h-5 w-5" /></div>
+        <div className="min-w-0"><div className="font-display text-2xl">{tr("Demande de rendez-vous")}</div><div className="text-xs text-navy-foreground/70">{tr("Réponse de notre équipe sous 24h")}</div></div>
+      </div>
+      {sent ? (
+        <div className="p-10 text-center">
+          <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand-green/15 text-brand-green"><CheckCircle2 className="h-8 w-8" /></div>
+          <p className="mt-5 font-display text-2xl text-navy">{tr("Votre demande de rendez-vous a été envoyée !")}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{tr("Notre équipe vous rappelle pour confirmer.")}</p>
+          <button type="button" onClick={() => setSent(false)} className="mt-6 rounded-full border border-navy/20 px-6 py-3 text-sm font-semibold text-navy">{tr("Nouvelle demande")}</button>
+        </div>
+      ) : (
+      <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="grid gap-5 p-8 sm:grid-cols-2">
+        <Field label="Nom complet"><div className="relative"><User className={ico} /><input required placeholder={tr("Votre nom complet")} className={inp} /></div></Field>
+        <Field label="Numéro de téléphone"><div className="relative"><Phone className={ico} /><input required type="tel" placeholder={tr("+237 6XX XX XX XX")} className={inp} /></div></Field>
+        <Field label="Spécialité">
+          <div className="relative"><Stethoscope className={ico} /><select required className={inp + " appearance-none"} defaultValue=""><option value="" disabled>{tr("Choisissez une spécialité")}</option>{specialties.map((s) => <option key={s.t} value={s.t}>{tr(s.t)}</option>)}</select></div>
+        </Field>
+        <Field label="Date souhaitée"><div className="relative"><CalendarDays className={ico} /><input required type="date" className={inp} /></div></Field>
+        <div className="sm:col-span-2">
+          <div className="text-xs font-semibold text-navy">{tr("Moment préféré")}</div>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {slots.map((x) => (
+              <button type="button" key={x} onClick={() => setSlot(x)} aria-pressed={slot === x} className={`inline-flex items-center justify-center gap-2 rounded-xl border py-3 text-sm font-semibold transition ${slot === x ? "border-brand-green bg-brand-green/10 text-navy" : "border-input text-muted-foreground hover:border-navy/30"}`}><Clock className="h-4 w-4" />{tr(x)}</button>
+            ))}
+          </div>
+        </div>
+        <label className="block space-y-1 text-xs font-semibold text-navy sm:col-span-2">{tr("Message (facultatif)")}
+          <textarea rows={3} placeholder={tr("Décrivez brièvement le motif de votre visite")} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm font-normal text-navy outline-hidden transition placeholder:text-muted-foreground focus:border-brand-green focus:ring-3 focus:ring-brand-green/20" />
+        </label>
+        <button className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-green py-4 text-sm font-semibold text-brand-foreground shadow-luxe transition hover:bg-brand-green/90 sm:col-span-2"><CalendarDays className="h-4 w-4" /> {tr("Envoyer ma demande")}<ArrowRight className="site-arrow h-4 w-4" /></button>
+        <p className="flex items-center justify-center gap-1 text-center text-xs text-muted-foreground sm:col-span-2"><Lock className="h-3 w-3" /> {tr("Vos informations sont sécurisées et confidentielles.")}</p>
+      </form>
+      )}
+    </div>
   );
 }
 

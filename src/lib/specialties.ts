@@ -10,7 +10,6 @@ import rhumatologie from "@/assets/rhumatologie.jpg";
 export type SpecialtyService = {
   title: L;
   note?: L;
-  price: L;
 };
 
 export type Specialty = {
@@ -38,9 +37,9 @@ export const specialties: Specialty[] = [
     badgeColor: "red",
     hero: radiologie,
     services: [
-      { title: { fr: "Radiographie standard", en: "Standard X-ray" }, note: { fr: "À partir de", en: "From" }, price: { fr: "6 000 FCFA", en: "6 000 FCFA" } },
-      { title: { fr: "Échographie abdominale", en: "Abdominal ultrasound" }, note: { fr: "À partir de", en: "From" }, price: { fr: "25 000 FCFA", en: "25 000 FCFA" } },
-      { title: { fr: "Radiographie ostéo-articulaire", en: "Bone and joint X-ray" }, note: { fr: "À partir de", en: "From" }, price: { fr: "15 000 FCFA", en: "15 000 FCFA" } },
+      { title: { fr: "Radiographie standard", en: "Standard X-ray" } },
+      { title: { fr: "Échographie abdominale", en: "Abdominal ultrasound" } },
+      { title: { fr: "Radiographie ostéo-articulaire", en: "Bone and joint X-ray" } },
     ],
     symptoms: [
       { fr: "Douleurs osseuses et articulaires", en: "Bone and joint pain" },
@@ -60,10 +59,10 @@ export const specialties: Specialty[] = [
     whatsapp: true,
     hero: laboratoire,
     services: [
-      { title: { fr: "Bilan sanguin complet", en: "Full blood panel" }, note: { fr: "À partir de", en: "From" }, price: { fr: "15 000 FCFA", en: "15 000 FCFA" } },
-      { title: { fr: "Analyses urinaires", en: "Urine tests" }, note: { fr: "À partir de", en: "From" }, price: { fr: "5 000 FCFA", en: "5 000 FCFA" } },
-      { title: { fr: "Test rapide paludisme", en: "Rapid malaria test" }, note: { fr: "Résultat en 15 minutes", en: "Results in 15 minutes" }, price: { fr: "1 500 FCFA", en: "1 500 FCFA" } },
-      { title: { fr: "Bilan hépatique", en: "Liver function tests" }, note: { fr: "À partir de", en: "From" }, price: { fr: "20 000 FCFA", en: "20 000 FCFA" } },
+      { title: { fr: "Bilan sanguin complet", en: "Full blood panel" } },
+      { title: { fr: "Analyses urinaires", en: "Urine tests" } },
+      { title: { fr: "Test rapide paludisme", en: "Rapid malaria test" }, note: { fr: "Résultat en 15 minutes", en: "Results in 15 minutes" } },
+      { title: { fr: "Bilan hépatique", en: "Liver function tests" } },
     ],
     symptoms: [
       { fr: "Fatigue et faiblesse", en: "Fatigue and weakness" },
@@ -81,9 +80,9 @@ export const specialties: Specialty[] = [
     subtitle: { fr: "Médicaments de qualité, prix compétitifs", en: "Quality medicines, competitive prices" },
     hero: pharmacie,
     services: [
-      { title: { fr: "Médicaments sur ordonnance", en: "Prescription medicines" }, note: { fr: "Prix selon prescription", en: "Price depends on prescription" }, price: { fr: "", en: "" } },
-      { title: { fr: "Médicaments sans ordonnance", en: "Over-the-counter medicines" }, note: { fr: "Prix selon produit", en: "Price depends on product" }, price: { fr: "", en: "" } },
-      { title: { fr: "Conseil pharmaceutique", en: "Pharmaceutical advice" }, note: { fr: "", en: "" }, price: { fr: "GRATUIT", en: "FREE" } },
+      { title: { fr: "Médicaments sur ordonnance", en: "Prescription medicines" } },
+      { title: { fr: "Médicaments sans ordonnance", en: "Over-the-counter medicines" } },
+      { title: { fr: "Conseil pharmaceutique", en: "Pharmaceutical advice" } },
     ],
     symptoms: [],
     checks: [
@@ -101,9 +100,9 @@ export const specialties: Specialty[] = [
     subtitle: { fr: "Bloc opératoire aux normes internationales", en: "Operating theatre meeting international standards" },
     hero: chirurgie,
     services: [
-      { title: { fr: "Consultation pré-opératoire", en: "Pre-operative consultation" }, price: { fr: "10 000 FCFA", en: "10 000 FCFA" } },
-      { title: { fr: "Petite chirurgie ambulatoire", en: "Minor outpatient surgery" }, note: { fr: "À partir de", en: "From" }, price: { fr: "50 000 FCFA", en: "50 000 FCFA" } },
-      { title: { fr: "Consultation post-opératoire", en: "Post-operative consultation" }, price: { fr: "10 000 FCFA", en: "10 000 FCFA" } },
+      { title: { fr: "Consultation pré-opératoire", en: "Pre-operative consultation" } },
+      { title: { fr: "Petite chirurgie ambulatoire", en: "Minor outpatient surgery" } },
+      { title: { fr: "Consultation post-opératoire", en: "Post-operative consultation" } },
     ],
     symptoms: [{ fr: "Douleurs et masses", en: "Pain and lumps" }, { fr: "Kystes et lipomes", en: "Cysts and lipomas" }, { fr: "Plaies et abcès", en: "Wounds and abscesses" }],
     cta: { fr: "Consultation et interventions chirurgicales", en: "Surgical consultations and procedures" },
@@ -116,9 +115,9 @@ export const specialties: Specialty[] = [
     subtitle: { fr: "Santé urinaire et reproductive masculine", en: "Urinary and male reproductive health" },
     hero: urologie,
     services: [
-      { title: { fr: "Consultation pré-opératoire", en: "Pre-operative consultation" }, price: { fr: "10 000 FCFA", en: "10 000 FCFA" } },
-      { title: { fr: "Échographie prostatique", en: "Prostate ultrasound" }, price: { fr: "25 000 FCFA", en: "25 000 FCFA" } },
-      { title: { fr: "Bilan urologique complet", en: "Comprehensive urological assessment" }, price: { fr: "40 000 FCFA", en: "40 000 FCFA" } },
+      { title: { fr: "Consultation pré-opératoire", en: "Pre-operative consultation" } },
+      { title: { fr: "Échographie prostatique", en: "Prostate ultrasound" } },
+      { title: { fr: "Bilan urologique complet", en: "Comprehensive urological assessment" } },
     ],
     symptoms: [
       { fr: "Douleurs urinaires", en: "Pain when urinating" },
@@ -136,10 +135,10 @@ export const specialties: Specialty[] = [
     subtitle: { fr: "Os, articulations et muscles", en: "Bones, joints and muscles" },
     hero: orthopedie,
     services: [
-      { title: { fr: "Consultation orthopédique", en: "Orthopaedic consultation" }, price: { fr: "10 000 FCFA", en: "10 000 FCFA" } },
-      { title: { fr: "Immobilisation plâtre", en: "Plaster cast immobilisation" }, note: { fr: "À partir de", en: "From" }, price: { fr: "15 000 FCFA", en: "15 000 FCFA" } },
-      { title: { fr: "Infiltration articulaire", en: "Joint injection" }, price: { fr: "30 000 FCFA", en: "30 000 FCFA" } },
-      { title: { fr: "Rééducation post-opératoire", en: "Post-operative rehabilitation" }, note: { fr: "Sur prescription", en: "As prescribed" }, price: { fr: "", en: "" } },
+      { title: { fr: "Consultation orthopédique", en: "Orthopaedic consultation" } },
+      { title: { fr: "Immobilisation plâtre", en: "Plaster cast immobilisation" } },
+      { title: { fr: "Infiltration articulaire", en: "Joint injection" } },
+      { title: { fr: "Rééducation post-opératoire", en: "Post-operative rehabilitation" }, note: { fr: "Sur prescription", en: "As prescribed" } },
     ],
     symptoms: [{ fr: "Fractures", en: "Fractures" }, { fr: "Entorses", en: "Sprains" }, { fr: "Douleurs articulaires", en: "Joint pain" }, { fr: "Déformations osseuses", en: "Bone deformities" }],
     cta: { fr: "Consultation et soins orthopédiques", en: "Orthopaedic consultations and care" },
@@ -152,9 +151,9 @@ export const specialties: Specialty[] = [
     subtitle: { fr: "Articulations, os et muscles", en: "Joints, bones and muscles" },
     hero: rhumatologie,
     services: [
-      { title: { fr: "Consultation rhumatologique", en: "Rheumatology consultation" }, price: { fr: "10 000 FCFA", en: "10 000 FCFA" } },
-      { title: { fr: "Bilan articulaire", en: "Joint assessment" }, note: { fr: "À partir de", en: "From" }, price: { fr: "30 000 FCFA", en: "30 000 FCFA" } },
-      { title: { fr: "Traitement arthrose / polyarthrite", en: "Osteoarthritis / polyarthritis treatment" }, note: { fr: "Sur prescription", en: "As prescribed" }, price: { fr: "", en: "" } },
+      { title: { fr: "Consultation rhumatologique", en: "Rheumatology consultation" } },
+      { title: { fr: "Bilan articulaire", en: "Joint assessment" } },
+      { title: { fr: "Traitement arthrose / polyarthrite", en: "Osteoarthritis / polyarthritis treatment" }, note: { fr: "Sur prescription", en: "As prescribed" } },
     ],
     symptoms: [
       { fr: "Douleurs articulaires", en: "Joint pain" },
