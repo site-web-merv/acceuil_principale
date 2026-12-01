@@ -351,3 +351,11 @@ details[open]::details-content { block-size: auto; }
 :root { --gold: oklch(0.78 0.11 80); --shadow-luxe: 0 30px 60px -30px color-mix(in oklab, var(--navy) 45%, transparent); }
 @theme inline { --color-gold: var(--gold); }
 @utility shadow-luxe { box-shadow: var(--shadow-luxe); }
+
+/* About page: protect the text while retaining the clinic's architecture. */
+.about-hero-shade {
+  background: linear-gradient(90deg, color-mix(in oklch, var(--navy-deep) 94%, transparent) 0%, color-mix(in oklch, var(--navy-deep) 80%, transparent) 36%, color-mix(in oklch, var(--navy-deep) 15%, transparent) 100%);
+}
+@media (max-width: 767px) {
+  .about-hero-shade { background: color-mix(in oklch, var(--navy-deep) 78%, transparent); }
+}
