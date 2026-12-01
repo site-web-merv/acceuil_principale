@@ -1,23 +1,18 @@
-import { useT, type L } from "@/lib/i18n";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Baby, CalendarDays, Check, Clock3, Images, MapPin, MessageCircle, ScanLine, ShieldCheck, Sparkles } from "lucide-react";
-import { AnimatePresence, LazyMotion, m, useReducedMotion } from "framer-motion";
+import { useT } from "@/lib/i18n";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { CalendarDays, Check, Clock3, MapPin, MessageCircle, ScanLine, ShieldCheck, Sparkles } from "lucide-react";
 import { SiteLayout, Breadcrumb } from "@/components/site/Layout";
-import { motionEase } from "@/components/site/SiteMotion";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { equipmentCategories, filterEquipments, parseEquipmentFilter, type EquipmentFilter } from "@/lib/equipments";
+import { equipmentCategories, equipmentCount, parseEquipmentCategory, type EquipmentCategory } from "@/lib/equipments";
 import hero from "@/assets/equipements-hero.webp";
 
 const title = "Nos équipements | Polyclinique Solumed Yaoundé";
-const description = "Découvrez les équipements de la Polyclinique Solumed à Yaoundé : néonatologie, imagerie, laboratoire et dentisterie.";
-const features = () => import("framer-motion").then((mod) => mod.domMax);
-const filters = [{ id: "tous", label: { fr: "Tous", en: "All" } }, ...equipmentCategories] as const;
+const description = "Découvrez les équipements de la Polyclinique Solumed à Yaoundé : néonatologie, gynécologie, imagerie, laboratoire, dentisterie, ophtalmologie, cardiologie, urologie, pharmacie et plus.";
 
 export const Route = createFileRoute("/nos-equipements")({
-  validateSearch: (search: Record<string, unknown>): { categorie?: EquipmentFilter } =>
-    search["categorie"] === undefined ? {} : { categorie: parseEquipmentFilter(search["categorie"]) },
+  validateSearch: (search: Record<string, unknown>): { categorie?: EquipmentCategory } =>
+    search["categorie"] === undefined ? {} : (() => { const c = parseEquipmentCategory(search["categorie"]); return c ? { categorie: c } : {}; })(),
   head: () => ({ meta: [
     { title }, { name: "description", content: description },
     { property: "og:title", content: title }, { property: "og:description", content: description },
@@ -26,61 +21,12 @@ export const Route = createFileRoute("/nos-equipements")({
   component: EquipmentPage,
 });
 
-type Item = ReturnType<typeof filterEquipments>[number];
-
-function EquipmentVisual({ item }: { item: Item }) {
-  const t = useT();
-  const category = equipmentCategories.find(({ id }) => id === item.category);
-  const Icon = category?.icon ?? Images;
-  const photo = item.photos[0];
-  return <div className="media-zoom grid aspect-[16/9] place-items-center overflow-hidden bg-muted text-muted-foreground">
-    {photo ? <img src={photo.src} alt={t(photo.alt)} loading="lazy" className="size-full object-cover" /> : <Icon aria-hidden="true" className="size-12" strokeWidth={1.4} />}
-  </div>;
-}
-
-function BookingLink({ item }: { item: Item }) {
-  const t = useT();
-  return <Button asChild className="h-auto min-h-10 whitespace-normal bg-navy text-navy-foreground">
-    <Link to={item.service} {...(item.service === "/specialites/pediatrie" ? {} : { hash: item.service === "/specialites/dentisterie" ? "rdv" : "rendez-vous" })}>
-      <CalendarDays /> {t("Prendre rendez-vous", "Book an appointment")}
-    </Link>
-  </Button>;
-}
-
-function EquipmentCard({ item }: { item: Item }) {
-  const t = useT();
-  return <>
-    <EquipmentVisual item={item} />
-    <div className="flex flex-1 flex-col p-5 sm:p-6">
-      <span className="w-fit rounded bg-green-soft px-2.5 py-1 text-xs font-bold text-brand-green">{t(equipmentCategories.find(({ id }) => id === item.category)!.label)}</span>
-      <h3 className="mt-3 text-lg font-extrabold text-navy">{t(item.name)}</h3>
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">{t(item.description)}</p>
-      <ul className="mb-5 mt-4 flex-1 space-y-2 text-sm text-navy">
-        {item.benefits.map((benefit) => <li key={t(benefit)} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-brand-green" />{t(benefit)}</li>)}
-      </ul>
-      <div className="flex flex-wrap gap-2 border-t pt-4">
-        <Dialog>
-          <DialogTrigger asChild><Button variant="outline" className="min-h-10" aria-label={t(`Voir les détails : ${t(item.name)}`, `View details: ${t(item.name)}`)}>{t("Détails", "Details")} <ArrowRight className="site-arrow" /></Button></DialogTrigger>
-          <DialogContent className="equipment-dialog max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg sm:max-w-xl">
-            <DialogTitle className="pr-5 text-xl leading-snug text-navy">{t(item.name)}</DialogTitle>
-            <DialogDescription>{t(item.description)}</DialogDescription>
-            {item.photos.length ? <div className="grid gap-3 sm:grid-cols-2">{item.photos.map((photo) => <img key={photo.src} src={photo.src} alt={t(photo.alt)} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover" />)}</div> : <EquipmentVisual item={item} />}
-            <div><h3 className="font-bold text-navy">{t("À quoi cela sert pour le patient ?", "How does this help the patient?")}</h3><p className="mt-1 text-sm leading-6 text-muted-foreground">{t(item.details)}</p></div>
-            <DialogClose asChild><BookingLink item={item} /></DialogClose>
-          </DialogContent>
-        </Dialog>
-        <BookingLink item={item} />
-      </div>
-    </div>
-  </>;
-}
-
 function EquipmentPage() {
   const t = useT();
-  const { categorie = "tous" } = Route.useSearch();
-  const navigate = useNavigate({ from: Route.fullPath });
-  const reduced = useReducedMotion();
-  const visible = filterEquipments(categorie);
+  const { categorie } = Route.useSearch();
+  useEffect(() => {
+    if (categorie) document.getElementById(categorie)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [categorie]);
   const benefits = [
     { icon: ScanLine, title: t("Précision du diagnostic", "Diagnostic accuracy"), text: t("Des examens qui éclairent les décisions de votre médecin.", "Tests that inform your doctor's decisions.") },
     { icon: Clock3, title: t("Rapidité des résultats", "Fast results"), text: t("Des résultats disponibles plus vite selon l’examen prescrit.", "Faster results, depending on the test prescribed.") },
@@ -103,36 +49,33 @@ function EquipmentPage() {
         <h2 className="text-2xl font-extrabold text-navy md:text-3xl">{t("La technologie au service des soins", "Technology supporting patient care")}</h2>
         <p className="mt-3 leading-7 text-muted-foreground">{t("La Polyclinique Solumed investit dans la technologie médicale pour soutenir le travail de ses équipes. Ces équipements les aident à réaliser des examens et des soins adaptés à chaque patient. Lors de votre consultation, le personnel vous explique quel matériel sera utilisé et pourquoi.", "Polyclinique Solumed invests in medical technology to support its teams. This equipment helps them provide examinations and care tailored to each patient. During your consultation, staff explain which equipment will be used and why.")}</p>
       </div>
-      <Tabs value={categorie} onValueChange={(value) => void navigate({ search: value === "tous" ? {} : { categorie: parseEquipmentFilter(value) }, replace: true, resetScroll: false })} className="mt-8">
-        <TabsList aria-label={t("Catégories d’équipements", "Equipment categories")} className="inline-flex h-auto max-w-full flex-wrap justify-start gap-1 bg-muted p-1.5">
-          {filters.map(({ id, label }) => <TabsTrigger key={id} value={id} className="min-h-10 data-[state=active]:bg-navy data-[state=active]:text-navy-foreground">{t(label)}</TabsTrigger>)}
-        </TabsList>
-        <p role="status" className="my-4 text-sm font-medium text-muted-foreground">{visible.length} {t(`équipement${visible.length === 1 ? "" : "s"}`, visible.length === 1 ? "piece of equipment" : "pieces of equipment")}</p>
-        <TabsContent value={categorie} className="mt-0" data-no-reveal>
-          <LazyMotion features={features} strict>
-            <div className="relative grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              <AnimatePresence initial={false} mode="popLayout">
-                {visible.map((item, index) => <m.article layout={reduced ? false : "position"} key={item.id}
-                  initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} {...(reduced ? {} : { exit: { opacity: 0 } })}
-                  transition={{ duration: reduced ? 0 : 0.45, ease: motionEase, delay: reduced ? 0 : index * 0.08, layout: { duration: 0.38, ease: motionEase } }}
-                  className="equipment-card flex flex-col overflow-hidden rounded-lg border bg-card shadow-sm"><EquipmentCard item={item} /></m.article>)}
-              </AnimatePresence>
-            </div>
-          </LazyMotion>
-        </TabsContent>
-      </Tabs>
+      <dl className="mt-8 flex flex-wrap gap-10 border-y py-6">
+        <div><dd className="text-4xl font-extrabold text-navy">{equipmentCategories.length}</dd><dt className="text-sm text-muted-foreground">{t("Services équipés", "Equipped services")}</dt></div>
+        <div><dd className="text-4xl font-extrabold text-navy">{equipmentCount}</dd><dt className="text-sm text-muted-foreground">{t("Équipements recensés", "Items listed")}</dt></div>
+        <div><dd className="text-4xl font-extrabold text-navy">24h/24</dd><dt className="text-sm text-muted-foreground">{t("Plateau disponible", "Available round the clock")}</dt></div>
+      </dl>
+      <nav aria-label={t("Services", "Services")} className="mt-8 flex flex-wrap gap-2">
+        {equipmentCategories.map(({ id, label, icon: Icon }) => <Link key={id} to="/nos-equipements" search={{ categorie: id }} replace resetScroll={false} className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors hover:border-navy hover:bg-navy hover:text-navy-foreground ${categorie === id ? "border-navy bg-navy text-navy-foreground" : "bg-card text-navy"}`}><Icon className="size-4" aria-hidden="true" />{t(label)}</Link>)}
+      </nav>
     </section>
 
-    <section className="bg-blue-soft">
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 py-12 md:grid-cols-2 md:py-16">
-        <div className="grid aspect-[16/10] place-items-center rounded-lg border bg-muted text-muted-foreground"><Baby className="size-20" aria-hidden="true" strokeWidth={1.2} /></div>
-        <div>
-          <h2 className="text-3xl font-extrabold text-navy">{t("Néonatologie", "Neonatology")}</h2>
-          <p className="mt-4 max-w-lg leading-7 text-navy">{t("Qu’ils soient prématurés ou nés à terme, certains bébés ont besoin de soins et d’une surveillance rapprochée dès les premières heures. L’équipe adapte la prise en charge à chaque nouveau-né et accompagne les parents pendant son séjour.", "Whether premature or born at full term, some babies need care and close monitoring from their very first hours. The team tailors care to each newborn and supports parents throughout their baby's stay.")}</p>
-          <Button asChild variant="outline" className="mt-5"><Link to="/specialites/pediatrie">{t("Découvrir la pédiatrie", "Explore paediatrics")} <ArrowRight className="site-arrow" /></Link></Button>
+    <div className="pb-8">
+      {equipmentCategories.map(({ id, label, icon: Icon, image, items }, index) => <section key={id} id={id} className={`scroll-mt-20 ${index % 2 ? "bg-blue-soft/50" : ""}`}>
+        <div data-reveal className="mx-auto grid max-w-7xl items-start gap-8 px-6 py-12 md:py-16 lg:grid-cols-2 lg:gap-14">
+          <div className={`relative lg:sticky lg:top-24 ${index % 2 ? "lg:order-2" : ""}`}>
+            <img src={image} alt={t(label)} loading="lazy" width={1280} height={896} className="aspect-[10/7] w-full rounded-xl object-cover shadow-lg" />
+            <span className="absolute left-4 top-4 rounded-md bg-background/95 px-3 py-1.5 text-sm font-extrabold tabular-nums text-navy shadow-sm">{String(index + 1).padStart(2, "0")}</span>
+          </div>
+          <div>
+            <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-md bg-green-soft text-brand-green"><Icon className="size-5" aria-hidden="true" /></span><p className="text-xs font-bold uppercase tracking-widest text-brand-green">{items.length} {t("équipements", "items")}</p></div>
+            <h3 className="mt-4 text-2xl font-extrabold text-navy md:text-3xl">{t(label)}</h3>
+            <ul className="mt-6 grid gap-x-6 sm:grid-cols-2">
+              {items.map((item) => <li key={t(item)} className="flex items-start gap-3 border-b py-3 text-sm text-navy"><Check className="mt-0.5 size-4 shrink-0 text-brand-green" aria-hidden="true" />{t(item)}</li>)}
+            </ul>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>)}
+    </div>
 
     <section className="mx-auto max-w-7xl px-6 py-12 md:py-16">
       <h2 className="text-3xl font-extrabold text-navy">{t("Pourquoi cela compte pour vous", "Why this matters to you")}</h2>
