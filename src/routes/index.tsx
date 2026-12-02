@@ -18,7 +18,7 @@ import spCardio from "@/assets/sp-cardiologie.jpg";
 import spGyn from "@/assets/sp-gynecologie.jpg";
 import spPed from "@/assets/sp-pediatrie.jpg";
 import spOrtho from "@/assets/sp-orthopedie.jpg";
-import spLab from "@/assets/sp-laboratoire.jpg";
+import spLab from "@/assets/sp-medecine-interne.jpg";
 import { CountUp } from "@/components/site/SiteMotion";
 import { Navbar } from "@/components/navbar";
 import { useLang } from "@/lib/i18n";
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Polyclinique Solumed — Yaoundé | Votre santé, notre priorité" },
-      { name: "description", content: "Polyclinique Solumed à Yaoundé : 14 spécialités, urgences 24h/24 et 7j/7, prise de rendez-vous en ligne." },
+      { name: "description", content: "Polyclinique Solumed à Yaoundé : 13 spécialités, urgences 24h/24 et 7j/7, prise de rendez-vous en ligne." },
       { property: "og:title", content: "Polyclinique Solumed — Yaoundé" },
       { property: "og:description", content: "Des soins de qualité, une équipe engagée à vos côtés, chaque jour." },
       { property: "og:type", content: "website" },
@@ -56,8 +56,8 @@ const specialties = [
   { icon: Heart, t: "Cardiologie", d: "Un cœur en bonne santé, une vie meilleure.", slug: "cardiologie", img: spCardio },
   { icon: Users, t: "Gynécologie - Obstétrique", d: "Accompagner chaque étape de la vie." , slug: "gynecologie", img: spGyn },
   { icon: Baby, t: "Pédiatrie", d: "Des soins tout en douceur." , slug: "pediatrie", img: spPed },
-  { icon: Bone, t: "Orthopédie", d: "Retrouver votre mobilité." ,slug: "chirurgie-orthopedique", img: spOrtho },
-  { icon: FlaskConical, t: "Analyses médicales", d: "Des résultats fiables, rapidement.", slug: "laboratoire", img: spLab },
+  { icon: Bone, t: "Orthopédie", d: "Retrouver votre mobilité." ,slug: "traumatologie-orthopedie", img: spOrtho },
+  { icon: Stethoscope, t: "Médecine interne", d: "Une approche globale de votre santé.", slug: "medecine-interne", img: spLab },
 ];
 
 
@@ -80,7 +80,7 @@ function Index() {
         <div className="mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-center px-6 py-24">
           <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-gold"><span className="h-px w-10 bg-gold" />{tr("Polyclinique Solumed · Yaoundé")}</p>
           <h1 className="mt-6 max-w-3xl font-display text-5xl font-medium leading-[1.02] md:text-7xl">{tr("Votre santé,")}<br />{tr("notre")} <em className="text-brand-green">{tr("priorité.")}</em></h1>
-          <p className="mt-6 max-w-xl text-lg text-navy-foreground/80">{tr("L'excellence médicale au cœur de Biyem-Assi : 14 spécialités, un plateau technique moderne et une équipe engagée à vos côtés, jour et nuit.")}</p>
+          <p className="mt-6 max-w-xl text-lg text-navy-foreground/80">{tr("L'excellence médicale au cœur de Biyem-Assi : 13 spécialités, un plateau technique moderne et une équipe engagée à vos côtés, jour et nuit.")}</p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a href="#rdv" className="inline-flex items-center gap-3 rounded-full bg-brand-green px-7 py-4 text-sm font-semibold text-brand-foreground shadow-luxe transition hover:bg-brand-green/90"><CalendarDays className="h-4 w-4" />{tr("Prendre rendez-vous")}<ArrowRight className="site-arrow h-4 w-4" /></a>
             <a href="tel:+237652467154" className="inline-flex items-center gap-3 rounded-full border border-navy-foreground/30 px-7 py-4 text-sm font-semibold backdrop-blur transition hover:bg-navy-foreground/10"><Phone className="h-4 w-4" />{tr("Urgences 24h/24")}</a>

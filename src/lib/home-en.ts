@@ -30,7 +30,7 @@ export const EN: Record<string, string> = {
   "Ils nous font confiance": "They trust us",
   "Imagerie médicale": "Medical imaging",
   "Imagerie, laboratoire et néonatologie équipés.": "Fully equipped imaging, laboratory and neonatal care.",
-  "L'excellence médicale au cœur de Biyem-Assi : 14 spécialités, un plateau technique moderne et une équipe engagée à vos côtés, jour et nuit.": "Medical excellence in the heart of Biyem-Assi: 14 specialties, modern equipment and a dedicated team by your side, day and night.",
+  "L'excellence médicale au cœur de Biyem-Assi : 13 spécialités, un plateau technique moderne et une équipe engagée à vos côtés, jour et nuit.": "Medical excellence in the heart of Biyem-Assi: 13 specialties, modern equipment and a dedicated team by your side, day and night.",
   "La direction médicale": "The medical directors",
   "Laboratoire": "Laboratory",
   "Liens rapides": "Quick links",
@@ -140,4 +140,6 @@ export const EN: Record<string, string> = {
   "Soir": "Evening",
   "Message (facultatif)": "Message (optional)",
   "Décrivez brièvement le motif de votre visite": "Briefly describe the reason for your visit",
+  "Médecine interne": "Internal medicine",
+  "Une approche globale de votre santé.": "A holistic approach to your health.",
 };
