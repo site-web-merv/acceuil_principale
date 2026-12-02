@@ -18,16 +18,6 @@ import { Route as NosServicesRouteImport } from './routes/nos-services'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SpecialitesIndexRouteImport } from './routes/specialites.index'
 import { Route as SpecialitesSlugRouteImport } from './routes/specialites.$slug'
-import { Route as SpecialitesChirurgieRouteImport } from './routes/specialites.chirurgie'
-import { Route as SpecialitesChirurgieOrthopediqueRouteImport } from './routes/specialites.chirurgie-orthopedique'
-import { Route as SpecialitesDentisterieRouteImport } from './routes/specialites.dentisterie'
-import { Route as SpecialitesGynecologieRouteImport } from './routes/specialites.gynecologie'
-import { Route as SpecialitesLaboratoireRouteImport } from './routes/specialites.laboratoire'
-import { Route as SpecialitesPediatrieRouteImport } from './routes/specialites.pediatrie'
-import { Route as SpecialitesPharmacieRouteImport } from './routes/specialites.pharmacie'
-import { Route as SpecialitesRadiologieRouteImport } from './routes/specialites.radiologie'
-import { Route as SpecialitesRhumatologieRouteImport } from './routes/specialites.rhumatologie'
-import { Route as SpecialitesUrologieRouteImport } from './routes/specialites.urologie'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -74,57 +64,6 @@ const SpecialitesSlugRoute = SpecialitesSlugRouteImport.update({
   path: '/specialites/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SpecialitesChirurgieRoute = SpecialitesChirurgieRouteImport.update({
-  id: '/specialites/chirurgie',
-  path: '/specialites/chirurgie',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SpecialitesChirurgieOrthopediqueRoute =
-  SpecialitesChirurgieOrthopediqueRouteImport.update({
-    id: '/specialites/chirurgie-orthopedique',
-    path: '/specialites/chirurgie-orthopedique',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const SpecialitesDentisterieRoute = SpecialitesDentisterieRouteImport.update({
-  id: '/specialites/dentisterie',
-  path: '/specialites/dentisterie',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SpecialitesGynecologieRoute = SpecialitesGynecologieRouteImport.update({
-  id: '/specialites/gynecologie',
-  path: '/specialites/gynecologie',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SpecialitesLaboratoireRoute = SpecialitesLaboratoireRouteImport.update({
-  id: '/specialites/laboratoire',
-  path: '/specialites/laboratoire',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SpecialitesPediatrieRoute = SpecialitesPediatrieRouteImport.update({
-  id: '/specialites/pediatrie',
-  path: '/specialites/pediatrie',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SpecialitesPharmacieRoute = SpecialitesPharmacieRouteImport.update({
-  id: '/specialites/pharmacie',
-  path: '/specialites/pharmacie',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SpecialitesRadiologieRoute = SpecialitesRadiologieRouteImport.update({
-  id: '/specialites/radiologie',
-  path: '/specialites/radiologie',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SpecialitesRhumatologieRoute = SpecialitesRhumatologieRouteImport.update({
-  id: '/specialites/rhumatologie',
-  path: '/specialites/rhumatologie',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SpecialitesUrologieRoute = SpecialitesUrologieRouteImport.update({
-  id: '/specialites/urologie',
-  path: '/specialites/urologie',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -135,16 +74,6 @@ export interface FileRoutesByFullPath {
   '/nos-services': typeof NosServicesRoute
   '/services': typeof ServicesRoute
   '/specialites/$slug': typeof SpecialitesSlugRoute
-  '/specialites/chirurgie': typeof SpecialitesChirurgieRoute
-  '/specialites/chirurgie-orthopedique': typeof SpecialitesChirurgieOrthopediqueRoute
-  '/specialites/dentisterie': typeof SpecialitesDentisterieRoute
-  '/specialites/gynecologie': typeof SpecialitesGynecologieRoute
-  '/specialites/laboratoire': typeof SpecialitesLaboratoireRoute
-  '/specialites/pediatrie': typeof SpecialitesPediatrieRoute
-  '/specialites/pharmacie': typeof SpecialitesPharmacieRoute
-  '/specialites/radiologie': typeof SpecialitesRadiologieRoute
-  '/specialites/rhumatologie': typeof SpecialitesRhumatologieRoute
-  '/specialites/urologie': typeof SpecialitesUrologieRoute
   '/specialites/': typeof SpecialitesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -156,16 +85,6 @@ export interface FileRoutesByTo {
   '/nos-services': typeof NosServicesRoute
   '/services': typeof ServicesRoute
   '/specialites/$slug': typeof SpecialitesSlugRoute
-  '/specialites/chirurgie': typeof SpecialitesChirurgieRoute
-  '/specialites/chirurgie-orthopedique': typeof SpecialitesChirurgieOrthopediqueRoute
-  '/specialites/dentisterie': typeof SpecialitesDentisterieRoute
-  '/specialites/gynecologie': typeof SpecialitesGynecologieRoute
-  '/specialites/laboratoire': typeof SpecialitesLaboratoireRoute
-  '/specialites/pediatrie': typeof SpecialitesPediatrieRoute
-  '/specialites/pharmacie': typeof SpecialitesPharmacieRoute
-  '/specialites/radiologie': typeof SpecialitesRadiologieRoute
-  '/specialites/rhumatologie': typeof SpecialitesRhumatologieRoute
-  '/specialites/urologie': typeof SpecialitesUrologieRoute
   '/specialites': typeof SpecialitesIndexRoute
 }
 export interface FileRoutesById {
@@ -178,16 +97,6 @@ export interface FileRoutesById {
   '/nos-services': typeof NosServicesRoute
   '/services': typeof ServicesRoute
   '/specialites/$slug': typeof SpecialitesSlugRoute
-  '/specialites/chirurgie': typeof SpecialitesChirurgieRoute
-  '/specialites/chirurgie-orthopedique': typeof SpecialitesChirurgieOrthopediqueRoute
-  '/specialites/dentisterie': typeof SpecialitesDentisterieRoute
-  '/specialites/gynecologie': typeof SpecialitesGynecologieRoute
-  '/specialites/laboratoire': typeof SpecialitesLaboratoireRoute
-  '/specialites/pediatrie': typeof SpecialitesPediatrieRoute
-  '/specialites/pharmacie': typeof SpecialitesPharmacieRoute
-  '/specialites/radiologie': typeof SpecialitesRadiologieRoute
-  '/specialites/rhumatologie': typeof SpecialitesRhumatologieRoute
-  '/specialites/urologie': typeof SpecialitesUrologieRoute
   '/specialites/': typeof SpecialitesIndexRoute
 }
 export interface FileRouteTypes {
@@ -201,16 +110,6 @@ export interface FileRouteTypes {
     | '/nos-services'
     | '/services'
     | '/specialites/$slug'
-    | '/specialites/chirurgie'
-    | '/specialites/chirurgie-orthopedique'
-    | '/specialites/dentisterie'
-    | '/specialites/gynecologie'
-    | '/specialites/laboratoire'
-    | '/specialites/pediatrie'
-    | '/specialites/pharmacie'
-    | '/specialites/radiologie'
-    | '/specialites/rhumatologie'
-    | '/specialites/urologie'
     | '/specialites/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -222,16 +121,6 @@ export interface FileRouteTypes {
     | '/nos-services'
     | '/services'
     | '/specialites/$slug'
-    | '/specialites/chirurgie'
-    | '/specialites/chirurgie-orthopedique'
-    | '/specialites/dentisterie'
-    | '/specialites/gynecologie'
-    | '/specialites/laboratoire'
-    | '/specialites/pediatrie'
-    | '/specialites/pharmacie'
-    | '/specialites/radiologie'
-    | '/specialites/rhumatologie'
-    | '/specialites/urologie'
     | '/specialites'
   id:
     | '__root__'
@@ -243,16 +132,6 @@ export interface FileRouteTypes {
     | '/nos-services'
     | '/services'
     | '/specialites/$slug'
-    | '/specialites/chirurgie'
-    | '/specialites/chirurgie-orthopedique'
-    | '/specialites/dentisterie'
-    | '/specialites/gynecologie'
-    | '/specialites/laboratoire'
-    | '/specialites/pediatrie'
-    | '/specialites/pharmacie'
-    | '/specialites/radiologie'
-    | '/specialites/rhumatologie'
-    | '/specialites/urologie'
     | '/specialites/'
   fileRoutesById: FileRoutesById
 }
@@ -265,16 +144,6 @@ export interface RootRouteChildren {
   NosServicesRoute: typeof NosServicesRoute
   ServicesRoute: typeof ServicesRoute
   SpecialitesSlugRoute: typeof SpecialitesSlugRoute
-  SpecialitesChirurgieRoute: typeof SpecialitesChirurgieRoute
-  SpecialitesChirurgieOrthopediqueRoute: typeof SpecialitesChirurgieOrthopediqueRoute
-  SpecialitesDentisterieRoute: typeof SpecialitesDentisterieRoute
-  SpecialitesGynecologieRoute: typeof SpecialitesGynecologieRoute
-  SpecialitesLaboratoireRoute: typeof SpecialitesLaboratoireRoute
-  SpecialitesPediatrieRoute: typeof SpecialitesPediatrieRoute
-  SpecialitesPharmacieRoute: typeof SpecialitesPharmacieRoute
-  SpecialitesRadiologieRoute: typeof SpecialitesRadiologieRoute
-  SpecialitesRhumatologieRoute: typeof SpecialitesRhumatologieRoute
-  SpecialitesUrologieRoute: typeof SpecialitesUrologieRoute
   SpecialitesIndexRoute: typeof SpecialitesIndexRoute
 }
 
@@ -343,76 +212,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpecialitesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/specialites/chirurgie': {
-      id: '/specialites/chirurgie'
-      path: '/specialites/chirurgie'
-      fullPath: '/specialites/chirurgie'
-      preLoaderRoute: typeof SpecialitesChirurgieRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/specialites/chirurgie-orthopedique': {
-      id: '/specialites/chirurgie-orthopedique'
-      path: '/specialites/chirurgie-orthopedique'
-      fullPath: '/specialites/chirurgie-orthopedique'
-      preLoaderRoute: typeof SpecialitesChirurgieOrthopediqueRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/specialites/dentisterie': {
-      id: '/specialites/dentisterie'
-      path: '/specialites/dentisterie'
-      fullPath: '/specialites/dentisterie'
-      preLoaderRoute: typeof SpecialitesDentisterieRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/specialites/gynecologie': {
-      id: '/specialites/gynecologie'
-      path: '/specialites/gynecologie'
-      fullPath: '/specialites/gynecologie'
-      preLoaderRoute: typeof SpecialitesGynecologieRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/specialites/laboratoire': {
-      id: '/specialites/laboratoire'
-      path: '/specialites/laboratoire'
-      fullPath: '/specialites/laboratoire'
-      preLoaderRoute: typeof SpecialitesLaboratoireRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/specialites/pediatrie': {
-      id: '/specialites/pediatrie'
-      path: '/specialites/pediatrie'
-      fullPath: '/specialites/pediatrie'
-      preLoaderRoute: typeof SpecialitesPediatrieRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/specialites/pharmacie': {
-      id: '/specialites/pharmacie'
-      path: '/specialites/pharmacie'
-      fullPath: '/specialites/pharmacie'
-      preLoaderRoute: typeof SpecialitesPharmacieRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/specialites/radiologie': {
-      id: '/specialites/radiologie'
-      path: '/specialites/radiologie'
-      fullPath: '/specialites/radiologie'
-      preLoaderRoute: typeof SpecialitesRadiologieRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/specialites/rhumatologie': {
-      id: '/specialites/rhumatologie'
-      path: '/specialites/rhumatologie'
-      fullPath: '/specialites/rhumatologie'
-      preLoaderRoute: typeof SpecialitesRhumatologieRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/specialites/urologie': {
-      id: '/specialites/urologie'
-      path: '/specialites/urologie'
-      fullPath: '/specialites/urologie'
-      preLoaderRoute: typeof SpecialitesUrologieRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -425,16 +224,6 @@ const rootRouteChildren: RootRouteChildren = {
   NosServicesRoute: NosServicesRoute,
   ServicesRoute: ServicesRoute,
   SpecialitesSlugRoute: SpecialitesSlugRoute,
-  SpecialitesChirurgieRoute: SpecialitesChirurgieRoute,
-  SpecialitesChirurgieOrthopediqueRoute: SpecialitesChirurgieOrthopediqueRoute,
-  SpecialitesDentisterieRoute: SpecialitesDentisterieRoute,
-  SpecialitesGynecologieRoute: SpecialitesGynecologieRoute,
-  SpecialitesLaboratoireRoute: SpecialitesLaboratoireRoute,
-  SpecialitesPediatrieRoute: SpecialitesPediatrieRoute,
-  SpecialitesPharmacieRoute: SpecialitesPharmacieRoute,
-  SpecialitesRadiologieRoute: SpecialitesRadiologieRoute,
-  SpecialitesRhumatologieRoute: SpecialitesRhumatologieRoute,
-  SpecialitesUrologieRoute: SpecialitesUrologieRoute,
   SpecialitesIndexRoute: SpecialitesIndexRoute,
 }
 export const routeTree = rootRouteImport
