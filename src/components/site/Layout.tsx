@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, ChevronDown, MapPin, Phone, Mail, Facebook, Twitter, Instagram, Youtube } from "lucide-react";
 import { Navbar } from "../navbar";
+import { SiteFooter } from "./SiteFooter";
+import { useT } from "@/lib/i18n";
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
@@ -102,15 +104,16 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main>{children}</main>
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }
 
 export function Breadcrumb({ current }: { current: string }) {
+  const t = useT();
   return (
     <div className="text-xs text-background/80">
-      <Link to="/" className="hover:underline">Accueil</Link> <span className="mx-1">›</span> {current}
+      <Link to="/" className="hover:underline">{t("Accueil", "Home")}</Link> <span className="mx-1">›</span> {current}
     </div>
   );
 }

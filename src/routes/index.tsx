@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { PromoTicker } from "@/components/site/PromoTicker";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import {
@@ -267,29 +268,7 @@ function Index() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="bg-navy text-navy-foreground">
-        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 md:grid-cols-5">
-          <div className="md:col-span-2">
-            <Logo light />
-            <p className="mt-4 max-w-xs text-xs text-navy-foreground/70">{tr("Une polyclinique moderne, humaine et accessible, au service de votre santé et de celle de votre famille à Yaoundé.")}</p>
-            <div className="mt-4 flex gap-2">{[Facebook, Instagram, Linkedin, Youtube].map((I, k) => <div key={k} className="grid h-7 w-7 place-items-center rounded-full bg-navy-foreground/10"><I className="h-3.5 w-3.5" /></div>)}</div>
-          </div>
-          {[
-            { h: "Liens rapides", l: ["Accueil", "Nos spécialités", "Nos services", "À propos", "Actualités", "Contact"] },
-            { h: "Nos services", l: ["Prise de rendez-vous", "Urgences 24h/24", "Hospitalisation", "Imagerie médicale", "Laboratoire", "Pharmacie"] },
-            { h: "Informations", l: ["FAQ", "Assurances", "Recrutement", "Mentions légales", "Politique de confidentialité"] },
-          ].map((c) => (
-            <div key={tr(c.h)}><div className="text-sm font-bold">{tr(c.h)}</div><ul className="mt-3 space-y-1.5 text-xs text-navy-foreground/70">{c.l.map((x) => <li key={x}>{tr(x)}</li>)}</ul></div>
-          ))}
-        </div>
-        <div className="border-t border-navy-foreground/10">
-          <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-6 py-4 text-[11px] text-navy-foreground/60">
-            <span>{tr("© 2026 Polyclinique Solumed. Tous droits réservés.")}</span>
-            <span className="flex items-center gap-1">{tr("Conçu avec")} <Heart className="h-3 w-3 fill-destructive text-destructive" /> {tr("pour une meilleure santé au Cameroun.")} <ShieldCheck className="h-3 w-3" /></span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
