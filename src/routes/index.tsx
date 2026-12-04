@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { PromoTicker } from "@/components/site/PromoTicker";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import {
   Phone, CalendarDays, ArrowRight, PlusCircle, Stethoscope, Baby, Syringe,
@@ -97,8 +98,10 @@ function Index() {
         </div>
       </div>
 
+      <div className="mt-16"><PromoTicker /></div>
+
       {/* STEPS */}
-      <section className="mx-auto max-w-7xl px-6 pt-24">
+      <section className="mx-auto max-w-7xl px-6 pt-20">
         <div className="text-center"><Eyebrow>{tr("Simple et rapide")}</Eyebrow><h2 className="mt-3 font-display text-4xl text-navy md:text-5xl">{tr("Votre parcours de soins")}</h2></div>
         <div className="mt-12 grid gap-6 md:grid-cols-4">
           {[{ i: CalendarDays, t: "Prenez rendez-vous", d: "En ligne, par téléphone ou sur WhatsApp." }, { i: Phone, t: "Confirmation", d: "Notre équipe vous rappelle pour fixer l'heure." }, { i: Stethoscope, t: "Consultation", d: "Un spécialiste vous reçoit et vous examine." }, { i: HeartHandshake, t: "Suivi", d: "Résultats, traitement et suivi personnalisé." }].map(({ i: I, t, d }, k) => (

@@ -359,3 +359,8 @@ details[open]::details-content { block-size: auto; }
 @media (max-width: 767px) {
   .about-hero-shade { background: color-mix(in oklch, var(--navy-deep) 78%, transparent); }
 }
+
+.promo-ticker { mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.promo-track { animation: scroll-ticker 38s linear infinite; }
+.promo-ticker:hover .promo-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .promo-track { animation: none; } }

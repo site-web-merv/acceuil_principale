@@ -31,3 +31,4 @@ use the editor.
 
 - Keep equipment entries and their category IDs in `src/lib/equipments.ts` so catalog, filters and navigation stay in sync.
 - Keep site-wide motion in `SiteMotion` and the global motion tokens; use lazy Framer Motion features for interactive layout transitions to limit the bundle.
+- Keep home page promotions in `src/lib/promotions.ts` (shape matches future admin-editable data) so the ticker can later read from the database.
